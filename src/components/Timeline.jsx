@@ -9,6 +9,8 @@ import { useGlowHandlers } from '../hooks/useGlowHandlers'
 function TimelineEntry({ item, index, reduced }) {
   const isLeft = index % 2 === 0
   const { onMouseMove, onMouseLeave } = useGlowHandlers()
+  // Espaçamento grande só no desktop (layout alternado com o ano no eixo central)
+  const spacing = index === 0 ? 'pt-0 md:pt-8' : 'pt-5 md:pt-20'
 
   return (
     <motion.li
@@ -16,8 +18,7 @@ function TimelineEntry({ item, index, reduced }) {
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.6, delay: index * 0.1, type: 'spring', stiffness: 180 }}
-      className="relative"
-      style={{ paddingTop: index === 0 ? '2rem' : '5rem' }}
+      className={`relative ${spacing}`}
     >
       {/* Ano no eixo central — desktop */}
       <div className="absolute left-1/2 top-8 z-20 hidden -translate-x-1/2 md:block">
@@ -96,7 +97,7 @@ export default function Timeline() {
           whileHover={reduced ? {} : { y: -3 }}
           onMouseMove={onMouseMove}
           onMouseLeave={onMouseLeave}
-          className="glow-card mb-20 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6"
+          className="glow-card mb-8 flex md:mb-20 flex-col gap-4 p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6"
         >
           <motion.div
             animate={reduced ? {} : { rotate: [0, 6, -6, 0] }}
