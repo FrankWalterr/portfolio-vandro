@@ -133,7 +133,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25 }}
-              className="relative z-50 border-b border-deep-border bg-deep/98 backdrop-blur-md md:hidden"
+              className="relative z-50 border-b border-deep-border bg-deep/[0.98] backdrop-blur-md md:hidden"
             >
               <ul className="section-container flex flex-col gap-1 py-4">
                 {NAV_LINKS.map(({ href, label }) => (

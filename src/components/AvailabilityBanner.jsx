@@ -20,7 +20,7 @@ export default function AvailabilityBanner({ variants, className = '' }) {
         />
       )}
 
-      <div className="absolute inset-px rounded-xl bg-deep-card/98 backdrop-blur-md" />
+      <div className="absolute inset-px rounded-xl bg-deep-card/[0.98] backdrop-blur-md" />
 
       <div className="relative flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-4 sm:px-5 sm:py-3.5">
         <div className="flex items-center gap-2">
