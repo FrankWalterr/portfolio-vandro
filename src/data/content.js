@@ -129,6 +129,8 @@ export const PROJECT_CATEGORIES = [
 export const PROJECTS = [
   {
     id: 'gestao-academica',
+    image: '/projects/gestao-academica.svg',
+    imageAlt: 'Ilustração do painel de gestão académica da UCM – FEG, com lista de estudantes e estados de crédito, ligando a Secretaria ao Controlo de Crédito',
     category: 'software',
     name: 'Sistema Web para Gestão Académica (UCM)',
     description:
@@ -138,6 +140,8 @@ export const PROJECTS = [
   },
   {
     id: 'hotelrez',
+    image: '/projects/hotelrez.svg',
+    imageAlt: 'Ilustração do HotelRez: cartão de quarto com reserva, calendário de datas e gráfico de desempenho JMeter',
     category: 'software',
     name: 'HotelRez',
     description:
@@ -147,6 +151,8 @@ export const PROJECTS = [
   },
   {
     id: 'ocr-ia',
+    image: '/projects/ocr-ia.svg',
+    imageAlt: 'Ilustração do Sistema OCR: documento digitalizado com campos detectados e resposta JSON da API',
     category: 'software',
     name: 'Sistema OCR com IA',
     description:
@@ -268,9 +274,9 @@ export const CERTIFICATION_GOALS = [
 
 // Abertura (Hero). As linhas do parágrafo são fixas: cada uma entra por máscara.
 export const HERO = {
-  name: 'Vandro',
+  name: 'Vandro Correia',
   title: 'Vandro Correia, Desenvolvedor de Software e UX/UI Designer',
-  kicker: 'Vandro Correia · Desenvolvedor de Software · UX/UI Designer',
+  kicker: 'Desenvolvedor de Software · UX/UI Designer',
   lines: [
     'Colaborador na Z-Systems (Beira), construo',
     'APIs REST, aplicações web, interfaces e',

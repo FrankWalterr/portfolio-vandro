@@ -79,8 +79,12 @@ export default function Hero() {
   const veil = useTransform(progress, [0.45, 0.9], [0, 0.7])
 
   const layer = { progress, mx, my, ready, reduced }
-  const letters = HERO.name.split('')
-  const nameEnd = 1.2 + letters.length * 0.06
+  // Nome em duas linhas (uma por palavra); as letras entram em sequência contínua
+  const words = HERO.name.split(' ').map((word, w, all) => ({
+    word,
+    start: all.slice(0, w).reduce((n, prev) => n + prev.length, 0),
+  }))
+  const nameEnd = 1.2 + HERO.name.replace(/ /g, '').length * 0.05
 
   return (
     <section
@@ -187,7 +191,7 @@ export default function Hero() {
         >
           <div className="section-container pb-[7svh] md:pb-[9svh]">
             <motion.p
-              className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-mist-muted md:text-xs"
+              className="mb-3 font-mono text-[11px] uppercase tracking-[0.1em] text-mist-muted md:text-xs md:tracking-[0.18em]"
               initial={reduced ? false : { opacity: 0 }}
               animate={ready || reduced ? { opacity: 1 } : undefined}
               transition={{ duration: 0.8, delay: 1.1 }}
@@ -197,24 +201,30 @@ export default function Hero() {
 
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
               <p
-                className="whitespace-nowrap font-display text-[22vw] font-bold leading-[0.82] tracking-[-0.055em] text-mist md:text-[min(19vw,24svh)] lg:text-[min(13vw,25svh)]"
+                className="whitespace-nowrap font-display text-[19vw] font-bold leading-[0.84] tracking-[-0.05em] text-mist md:text-[min(15vw,15svh)] lg:text-[min(10vw,16svh)]"
                 aria-hidden="true"
               >
-                {letters.map((ch, i) => (
-                  <span key={i} className="inline-block overflow-hidden pb-[0.04em] align-bottom">
-                    <motion.span
-                      className="inline-block"
-                      initial={reduced ? false : { y: '110%' }}
-                      animate={ready || reduced ? { y: 0 } : undefined}
-                      transition={{ duration: 0.9, delay: 1.2 + i * 0.06, ease: EASE }}
-                    >
-                      {ch}
-                    </motion.span>
+                {words.map(({ word, start }, w) => (
+                  <span key={word} className="block">
+                    {word.split('').map((ch, i) => (
+                      <span key={i} className="inline-block overflow-hidden pb-[0.04em] align-bottom">
+                        <motion.span
+                          className="inline-block"
+                          initial={reduced ? false : { y: '110%' }}
+                          animate={ready || reduced ? { y: 0 } : undefined}
+                          transition={{ duration: 0.9, delay: 1.2 + (start + i) * 0.05, ease: EASE }}
+                        >
+                          {ch}
+                        </motion.span>
+                      </span>
+                    ))}
+                    {w === words.length - 1 && (
+                      <span className="text-flow">
+                        <SunMark ready={ready} reduced={reduced} delay={nameEnd} />
+                      </span>
+                    )}
                   </span>
                 ))}
-                <span className="text-flow">
-                  <SunMark ready={ready} reduced={reduced} delay={nameEnd} />
-                </span>
               </p>
 
               <div className="lg:w-[21rem] lg:shrink-0 lg:pb-[2vw]">

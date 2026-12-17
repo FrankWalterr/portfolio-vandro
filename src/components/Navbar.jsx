@@ -70,7 +70,8 @@ export default function Navbar() {
       >
         <a
           href="#"
-          className="font-display text-xl font-bold tracking-wide text-mist"
+          className="block rounded-md transition-opacity hover:opacity-80"
+          aria-label="Vandro Correia, voltar ao início"
           onClick={(e) => {
             e.preventDefault()
             setMobileOpen(false)
@@ -78,7 +79,7 @@ export default function Navbar() {
             window.history.pushState(null, '', '#')
           }}
         >
-          VANDRO<span className="text-flow">.</span>
+          <img src="/logo.png" alt="" width="338" height="120" className="h-7 w-auto md:h-8" />
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">
