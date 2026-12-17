@@ -8,6 +8,7 @@ import { useGlowHandlers } from '../hooks/useGlowHandlers'
 const DEV_ICONS = {
   Linguagens: '{ }',
   Frameworks: '⚙',
+  Mobile: '▯',
   'Bases de Dados': '◫',
   Ferramentas: '⬡',
   'Outras tecnologias': '↔',

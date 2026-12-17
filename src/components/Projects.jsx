@@ -153,6 +153,8 @@ function ProjectCard({ project, index, number, featured, reduced }) {
 
 function ProjectGroup({ category, projects, startDelay, reduced, isFirst, startIndex }) {
   const Icon = ACCENT[category.id].icon
+  // O destaque (2 colunas) só entra quando fecha a grelha de 3: 5, 8, 11… projetos
+  const hasFeatured = projects.length % 3 === 2
 
   return (
     <div className={isFirst ? '' : 'border-t border-deep-border/50 pt-14'}>
@@ -176,12 +178,12 @@ function ProjectGroup({ category, projects, startDelay, reduced, isFirst, startI
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project, i) => (
-          <div key={project.id} className={`h-full ${i === 0 ? 'lg:col-span-2' : ''}`}>
+          <div key={project.id} className={`h-full ${hasFeatured && i === 0 ? 'lg:col-span-2' : ''}`}>
             <ProjectCard
               project={project}
               index={i}
               number={startIndex + i + 1}
-              featured={i === 0}
+              featured={hasFeatured && i === 0}
               reduced={reduced}
             />
           </div>

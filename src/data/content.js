@@ -20,15 +20,18 @@ export const CONTACT = {
 export const DEV_STACK = {
   Linguagens: ['Java', 'Python', 'JavaScript', 'SQL', 'HTML5', 'CSS3'],
   Frameworks: ['Spring Boot', 'React', 'FastAPI'],
+  Mobile: ['React Native', 'Android'],
   'Bases de Dados': ['MySQL', 'H2 Database'],
   Ferramentas: [
     'Git',
     'GitHub',
     'IntelliJ IDEA',
     'VS Code',
+    'NetBeans',
     'MySQL Workbench',
     'Maven',
     'Postman',
+    'JMeter',
     'Packet Tracer',
     'VMware',
   ],
@@ -106,7 +109,7 @@ export const PROJECT_CATEGORIES = [
   {
     id: 'software',
     title: 'Desenvolvimento de software',
-    subtitle: 'Sistemas web, APIs e bases de dados para contextos reais.',
+    subtitle: 'Sistemas web e mobile, APIs e bases de dados para contextos reais.',
   },
   {
     id: 'audiovisual',
@@ -138,8 +141,8 @@ export const PROJECTS = [
     category: 'software',
     name: 'HotelRez',
     description:
-      'Sistema de gestão hoteleira com reservas, quartos, clientes e painel administrativo, do check-in ao relatório operacional.',
-    technologies: ['Java', 'Spring Boot', 'MySQL'],
+      'Plataforma full-stack de reservas hoteleiras (backend, frontend e base de dados), com testes automatizados, gestão de defeitos e testes de performance com JMeter.',
+    technologies: ['Spring Boot', 'React', 'TypeScript', 'MySQL', 'JMeter'],
     domain: 'Hotelaria',
   },
   {
@@ -156,9 +159,18 @@ export const PROJECTS = [
     category: 'software',
     name: 'Sistema Integrado Porto de Maputo – Ressano Garcia',
     description:
-      'Canal de comunicação entre o Porto de Maputo e a fronteira de Ressano Garcia para notificações e estimativa de chegada de veículos.',
-    technologies: ['REST APIs', 'Java', 'MySQL'],
+      'Integração de sistemas para comunicação e acompanhamento de veículos de carga entre o Porto de Maputo e a fronteira de Ressano Garcia, desenvolvida na disciplina de Arquitectura e Integração de Sistemas de Informação.',
+    technologies: ['FastAPI', 'Spring Boot', 'RabbitMQ'],
     domain: 'Logística',
+  },
+  {
+    id: 'apps-mobile',
+    category: 'software',
+    name: 'Aplicações Mobile',
+    description:
+      'Interfaces mobile para Android com navegação entre ecrãs e consumo de APIs REST.',
+    technologies: ['React Native', 'JavaScript', 'REST APIs'],
+    domain: 'Mobile',
   },
   {
     id: 'dashboard-bi',
@@ -244,7 +256,7 @@ export const TIMELINE = [
 export const EDUCATION = {
   degree: 'Licenciatura em Tecnologias de Informação',
   institution: 'Universidade Católica de Moçambique (UCM – FEG)',
-  status: 'Finalista',
+  status: '4.º ano · Em curso',
 }
 
 export const CERTIFICATION_GOALS = [
@@ -272,7 +284,7 @@ export const HERO = {
 }
 
 export const ABOUT_PARAGRAPHS = [
-  'Estudante finalista da Licenciatura em Tecnologias de Informação na Universidade Católica de Moçambique (UCM – FEG). Trabalho com desenvolvimento de software, web, bases de dados, cibersegurança e análise de dados, sempre orientado a problemas concretos.',
+  'Estudante do 4.º ano da Licenciatura em Tecnologias de Informação na Universidade Católica de Moçambique (UCM – FEG). Trabalho com desenvolvimento de software, aplicações web e mobile, APIs, bases de dados e análise de dados, sempre orientado a problemas reais.',
   'Construo sistemas que ligam departamentos, processos e dados. Em paralelo, actuo como UX/UI Designer na Z-Systems (Beira) e produzo conteúdos visuais e audiovisuais, da interface ao vídeo promocional.',
   'Objectivo imediato: iniciar carreira como Desenvolvedor de Software, contribuindo para projectos inovadores enquanto evoluo tecnicamente em equipas de produção.',
 ]
@@ -295,7 +307,7 @@ export const ABOUT = {
 }
 
 const START_YEAR = 2023
-const TECH_COUNT = Object.values(DEV_STACK).flat().length
+const TECH_COUNT = new Set(Object.values(DEV_STACK).flat()).size
 
 export const STATS = [
   { id: 'projetos', value: PROJECTS.length, suffix: '', label: 'Projetos realizados' },
@@ -318,8 +330,8 @@ export const SERVICES = [
   },
   {
     id: 'web',
-    title: 'Desenvolvimento web',
-    text: 'Aplicações web rápidas, responsivas e funcionais com React e Spring Boot.',
+    title: 'Web & mobile',
+    text: 'Aplicações web e mobile responsivas e funcionais com React, React Native e Spring Boot.',
   },
   {
     id: 'api',
