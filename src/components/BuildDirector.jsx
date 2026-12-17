@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
-import { RotateCcw, FastForward } from 'lucide-react'
+import { useEffect } from 'react'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
 /*
@@ -31,7 +30,7 @@ function isTypeBlock(el) {
   return el.dataset.build === 'type' || el.tagName === 'H2'
 }
 
-function createEngine(onChange) {
+function createEngine() {
   const layer = document.createElement('div')
   layer.className = 'build-layer'
   layer.setAttribute('aria-hidden', 'true')
@@ -70,8 +69,6 @@ function createEngine(onChange) {
   })
 
   const queue = []
-  let busyMs = 0
-  let lastFrame = performance.now()
   let raf = 0
   let destroyed = false
   const timers = new Set()
@@ -82,12 +79,6 @@ function createEngine(onChange) {
       if (!destroyed) fn()
     }, ms)
     timers.add(t)
-  }
-
-  function report() {
-    const built = blocks.filter((b) => b.state === 'built').length
-    const running = agents.some((a) => a.block) || queue.length > 0
-    onChange({ total: blocks.length, built, running, seconds: busyMs / 1000 })
   }
 
   function makeBox(block) {
@@ -147,7 +138,6 @@ function createEngine(onChange) {
     agent.block = null
     agent.idleSince = performance.now()
     dispatch()
-    report()
   }
 
   function dispatch() {
@@ -165,7 +155,6 @@ function createEngine(onChange) {
     sec.started = true
     for (const b of sec.blocks) if (b.state === 'pending') queue.push(b)
     dispatch()
-    report()
   }
 
   // Tudo em esboço até a secção entrar no ecrã
@@ -184,10 +173,6 @@ function createEngine(onChange) {
   for (const sec of sections) io.observe(sec.el)
 
   function frame(now) {
-    const dt = Math.min(now - lastFrame, 100)
-    lastFrame = now
-    if (agents.some((a) => a.block)) busyMs += dt
-
     const vh = window.innerHeight
     for (const b of blocks) {
       if (!b.box) continue
@@ -226,37 +211,8 @@ function createEngine(onChange) {
     raf = requestAnimationFrame(frame)
   }
   raf = requestAnimationFrame(frame)
-  report()
 
   return {
-    skip() {
-      queue.length = 0
-      for (const sec of sections) sec.started = true
-      for (const b of blocks) if (b.state !== 'built') finish(b)
-      for (const a of agents) {
-        a.block = null
-        a.idleSince = 0
-      }
-      report()
-    },
-    // Volta a montar a secção que está no meio do ecrã
-    replay() {
-      const mid = window.innerHeight / 2
-      const sec =
-        sections.find((s) => {
-          const r = s.el.getBoundingClientRect()
-          return r.top <= mid && r.bottom >= mid && s.blocks.length
-        }) || sections.find((s) => s.blocks.length)
-      if (!sec) return
-      for (const b of sec.blocks) {
-        if (b.state === 'building' || b.state === 'claimed') continue
-        setPending(b)
-        queue.push(b)
-      }
-      sec.started = true
-      dispatch()
-      report()
-    },
     destroy() {
       destroyed = true
       cancelAnimationFrame(raf)
@@ -273,65 +229,12 @@ function createEngine(onChange) {
 
 export default function BuildDirector() {
   const reduced = useReducedMotion()
-  const engine = useRef(null)
-  const [hud, setHud] = useState(null)
 
   useEffect(() => {
     if (reduced) return undefined
-    engine.current = createEngine(setHud)
-    return () => {
-      engine.current?.destroy()
-      engine.current = null
-      setHud(null)
-    }
+    const engine = createEngine()
+    return () => engine.destroy()
   }, [reduced])
 
-  if (!hud || !hud.total) return null
-
-  const done = hud.built === hud.total
-  const pct = Math.round((hud.built / hud.total) * 100)
-  const seconds = hud.seconds.toLocaleString('pt-PT', { maximumFractionDigits: 1, minimumFractionDigits: 1 })
-
-  return (
-    <div className="build-hud" role="region" aria-label="Montagem da página">
-      <div className="flex items-center gap-1" aria-hidden="true">
-        {AGENTS.map((a) => (
-          <span
-            key={a.name}
-            className={`h-2 w-2 rounded-full ${hud.running ? 'animate-pulse' : ''}`}
-            style={{ background: a.color }}
-          />
-        ))}
-      </div>
-
-      <p className="whitespace-nowrap">
-        {done ? (
-          <>
-            Montado por {AGENTS.length} agentes em {seconds} s
-          </>
-        ) : (
-          <>
-            {AGENTS.length} agentes · {hud.built}/{hud.total} camadas
-          </>
-        )}
-      </p>
-
-      {!done && (
-        <div className="hidden h-1 w-16 overflow-hidden rounded-full bg-deep/20 sm:block" aria-hidden="true">
-          <div className="h-full rounded-full bg-fita transition-[width] duration-300" style={{ width: `${pct}%` }} />
-        </div>
-      )}
-
-      {!done && (
-        <button type="button" onClick={() => engine.current?.skip()} className="build-hud-btn">
-          <FastForward size={13} aria-hidden="true" />
-          <span className="max-sm:sr-only">Saltar</span>
-        </button>
-      )}
-      <button type="button" onClick={() => engine.current?.replay()} className="build-hud-btn">
-        <RotateCcw size={13} aria-hidden="true" />
-        <span className="max-sm:sr-only">Repetir</span>
-      </button>
-    </div>
-  )
+  return null
 }
