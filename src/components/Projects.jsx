@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Clapperboard, Code2, ExternalLink, Github } from 'lucide-react'
 import SectionHeading from './SectionHeading'
@@ -31,7 +31,7 @@ function ProjectImagePlaceholder({ domain, categoryId }) {
   return (
     <div className="relative flex h-full w-full items-center justify-center overflow-hidden" aria-hidden="true">
       <div className={`absolute inset-0 bg-gradient-to-br transition-transform duration-700 group-hover:scale-110 ${accent.gradient}`} />
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(143,114,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(143,114,255,0.08)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(circle_at_50%_50%,black,transparent_75%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(44,134,194,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(44,134,194,0.14)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(circle_at_50%_50%,black,transparent_75%)]" />
       <div className={`relative flex flex-col items-center gap-2 text-mist-faint transition-all duration-300 group-hover:scale-110 ${accent.hover}`}>
         <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-mist/10 bg-deep/40 backdrop-blur-sm">
           <Icon size={22} strokeWidth={1.5} />
@@ -42,8 +42,43 @@ function ProjectImagePlaceholder({ domain, categoryId }) {
   )
 }
 
+// Clipe curto, sem som e em loop no lugar da imagem: só corre quando o cartão
+// está no ecrã e, com movimento reduzido, fica parado no poster
+function ProjectClip({ project }) {
+  const ref = useRef(null)
+  const reduced = useReducedMotion()
+
+  useEffect(() => {
+    const video = ref.current
+    if (!video || reduced) return undefined
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => {})
+      else video.pause()
+    })
+    io.observe(video)
+    return () => io.disconnect()
+  }, [reduced])
+
+  return (
+    <video
+      ref={ref}
+      muted
+      loop
+      playsInline
+      preload={reduced ? 'none' : 'metadata'}
+      poster={project.image}
+      aria-label={project.imageAlt}
+      className="h-full w-full object-cover"
+    >
+      <source src={project.video} type="video/mp4" />
+    </video>
+  )
+}
+
 function ProjectMedia({ project }) {
   const [failed, setFailed] = useState(false)
+
+  if (project.video) return <ProjectClip project={project} />
 
   if (!project.image || failed) {
     return <ProjectImagePlaceholder domain={project.domain} categoryId={project.category} />
@@ -153,8 +188,11 @@ function ProjectCard({ project, index, number, featured, reduced }) {
 
 function ProjectGroup({ category, projects, startDelay, reduced, isFirst, startIndex }) {
   const Icon = ACCENT[category.id].icon
-  // O destaque (2 colunas) só entra quando fecha a grelha de 3: 5, 8, 11… projetos
-  const hasFeatured = projects.length % 3 === 2
+  // Destaques (2 colunas) só quando fecham a grelha de 3: com 5, 8… é o primeiro;
+  // com 4, 7… o primeiro e o último, em ziguezague
+  const rest = projects.length % 3
+  const isFeatured = (i) =>
+    (rest === 2 && i === 0) || (rest === 1 && projects.length > 3 && (i === 0 || i === projects.length - 1))
 
   return (
     <div className={isFirst ? '' : 'border-t border-deep-border/50 pt-14'}>
@@ -178,12 +216,12 @@ function ProjectGroup({ category, projects, startDelay, reduced, isFirst, startI
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project, i) => (
-          <div key={project.id} className={`h-full ${hasFeatured && i === 0 ? 'lg:col-span-2' : ''}`}>
+          <div key={project.id} className={`h-full ${isFeatured(i) ? 'lg:col-span-2' : ''}`}>
             <ProjectCard
               project={project}
               index={i}
               number={startIndex + i + 1}
-              featured={hasFeatured && i === 0}
+              featured={isFeatured(i)}
               reduced={reduced}
             />
           </div>

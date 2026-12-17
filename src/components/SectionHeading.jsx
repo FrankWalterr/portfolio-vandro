@@ -14,12 +14,12 @@ export default function SectionHeading({ id, label, title, description, align = 
       transition={{ duration: 0.5 }}
     >
       {label && (
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-flow">{label}</p>
+        <p data-build="type" className="mb-3 w-fit text-xs font-semibold uppercase tracking-[0.16em] text-flow">{label}</p>
       )}
       <h2 id={id} className="font-display text-display-lg font-semibold text-mist">
         {title}
       </h2>
-      {description && <p className="mt-4 text-base leading-relaxed text-mist-muted">{description}</p>}
+      {description && <p data-build className="mt-4 text-base leading-relaxed text-mist-muted">{description}</p>}
     </motion.header>
   )
 }

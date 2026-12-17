@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
-import ConnectionGraph from './ConnectionGraph'
 import Layer from './abertura/Layer'
 import DriftField from './abertura/DriftField'
 import { CodePanel } from './abertura/CodePanel'
@@ -18,33 +17,33 @@ const EASE = [0.22, 1, 0.36, 1]
 const TECH_COUNT = new Set(Object.values(DEV_STACK).flat()).size
 const NO_IMAGES = []
 
-// Fundo nas cores do site: tinta no alto, brilho teal no canto e no horizonte,
-// um toque âmbar onde a grelha nasce.
+// Fundo de papel: luz quente no alto, kraft no horizonte onde a grelha nasce
 const SKY = {
   background: [
-    'radial-gradient(circle at 86% 6%, rgba(143,114,255,0.16), transparent 34%)',
-    'radial-gradient(ellipse 70% 16% at 50% 60%, rgba(143,114,255,0.22), transparent 70%)',
-    'radial-gradient(ellipse 40% 10% at 50% 60%, rgba(232,121,249,0.12), transparent 70%)',
-    'linear-gradient(to bottom, #05030C 0%, #0A0713 30%, #120C24 52%, #1A1035 60%, #0A0713 100%)',
+    'radial-gradient(circle at 86% 6%, rgba(232,88,42,0.10), transparent 34%)',
+    'radial-gradient(ellipse 70% 16% at 50% 60%, rgba(44,134,194,0.16), transparent 70%)',
+    'radial-gradient(ellipse 40% 10% at 50% 60%, rgba(242,169,59,0.18), transparent 70%)',
+    'linear-gradient(to bottom, #F6F3EE 0%, #F1EEE8 34%, #E9E1D2 54%, #DCCBAE 60%, #F1EEE8 100%)',
   ].join(','),
 }
+// Pontos de tinta e laranja, como marcas num papel
 const STARS = {
   backgroundImage: [
-    'radial-gradient(1px 1px at 20px 30px, rgba(237,234,245,0.7), transparent)',
-    'radial-gradient(1px 1px at 130px 80px, rgba(237,234,245,0.5), transparent)',
-    'radial-gradient(1.5px 1.5px at 60px 150px, rgba(237,234,245,0.6), transparent)',
-    'radial-gradient(1px 1px at 190px 190px, rgba(143,114,255,0.6), transparent)',
+    'radial-gradient(1px 1px at 20px 30px, rgba(30,28,26,0.35), transparent)',
+    'radial-gradient(1px 1px at 130px 80px, rgba(30,28,26,0.25), transparent)',
+    'radial-gradient(1.5px 1.5px at 60px 150px, rgba(30,28,26,0.3), transparent)',
+    'radial-gradient(1px 1px at 190px 190px, rgba(232,88,42,0.5), transparent)',
   ].join(','),
   backgroundSize: '220px 220px',
   maskImage: 'linear-gradient(to bottom, black 0%, transparent 55%)',
   WebkitMaskImage: 'linear-gradient(to bottom, black 0%, transparent 55%)',
 }
-// Sombra parada atrás do texto
+// Papel claro parado atrás do texto, para o ler sobre a cena
 const SHADE = {
   background: [
-    'radial-gradient(ellipse 55% 34% at 24% 86%, rgba(5,3,12,0.62), transparent 72%)',
-    'radial-gradient(ellipse 38% 30% at 80% 84%, rgba(5,3,12,0.5), transparent 72%)',
-    'linear-gradient(to top, rgba(5,3,12,0.55), transparent 40%)',
+    'radial-gradient(ellipse 55% 34% at 24% 86%, rgba(241,238,232,0.85), transparent 72%)',
+    'radial-gradient(ellipse 38% 30% at 80% 84%, rgba(241,238,232,0.75), transparent 72%)',
+    'linear-gradient(to top, rgba(241,238,232,0.8), transparent 40%)',
   ].join(','),
 }
 
@@ -119,16 +118,19 @@ export default function Hero() {
           <DriftField set={PANELS.horizon} duration={LAYERS.horizon.duration} blur={0.8} />
         </Layer>
 
-        {/* 4. O grafo a flutuar */}
+        {/* 4. A foto recortada: por cima do código, por trás do nome e do texto */}
         <Layer {...layer} {...LAYERS.graph} enter={{ delay: 0.6, y: 110, duration: 1.6 }}>
-          <div className="absolute left-1/2 top-[34%] w-[86vw] -translate-x-1/2 -translate-y-1/2 md:top-[31%] md:w-[min(34vw,50svh)]">
-            <div className="absolute inset-x-[8%] bottom-[4%] h-[34%] rounded-full bg-[#4B2F8F]/45 blur-3xl" />
-            <motion.div
-              animate={reduced ? undefined : { y: ['-0.8%', '0.8%'], rotate: [-0.3, 0.3] }}
-              transition={{ duration: 7.5, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
-            >
-              <ConnectionGraph />
-            </motion.div>
+          <div
+            data-build
+            className="absolute bottom-[40svh] left-1/2 h-[44svh] -translate-x-1/2 md:bottom-[44svh] md:h-[40svh] lg:bottom-0 lg:left-[55%] lg:h-[82svh]"
+          >
+            <div className="absolute inset-x-[12%] bottom-[6%] top-[30%] rounded-full bg-fita/25 blur-3xl" />
+            <img
+              src={HERO.photo}
+              alt=""
+              draggable="false"
+              className="relative h-full w-auto max-w-none select-none [mask-image:linear-gradient(to_bottom,black_78%,transparent)]"
+            />
           </div>
         </Layer>
 
@@ -137,7 +139,7 @@ export default function Hero() {
           <DriftField set={PANELS.front} duration={LAYERS.front.duration} />
           <div
             className="absolute -inset-x-[10%] top-[82%] h-[160svh]"
-            style={{ background: `linear-gradient(to bottom, rgba(13,9,24,0) 0%, rgba(13,9,24,0.9) 22%, rgb(13,9,24) 45%)` }}
+            style={{ background: `linear-gradient(to bottom, rgba(241,238,232,0) 0%, rgba(241,238,232,0.9) 22%, rgb(241,238,232) 45%)` }}
           />
         </Layer>
 
@@ -154,7 +156,7 @@ export default function Hero() {
                   id={c.snippet}
                   width={c.w}
                   className="absolute"
-                  style={{ left: `${c.left}vw`, top: `${c.top}%`, filter: 'blur(8px) brightness(0.7)' }}
+                  style={{ left: `${c.left}vw`, top: `${c.top}%`, filter: 'blur(8px)' }}
                 />
               ))}
               <div className="absolute inset-x-0 bottom-0 top-[45%] bg-gradient-to-b from-transparent to-deep" />
@@ -168,7 +170,7 @@ export default function Hero() {
           style={reduced ? undefined : { opacity: hudOpacity }}
         >
           <motion.div
-            className="section-container flex justify-between gap-4 font-mono text-[11px] leading-snug text-mist/85 [text-shadow:0_1px_8px_rgba(5,3,12,0.8)] md:text-[13px]"
+            className="section-container flex justify-between gap-4 font-mono text-[11px] leading-snug text-mist/85 [text-shadow:0_1px_8px_rgba(241,238,232,0.9)] md:text-[13px]"
             initial={reduced ? false : { opacity: 0 }}
             animate={ready || reduced ? { opacity: 1 } : undefined}
             transition={{ duration: 0.8, delay: 1.9 }}
@@ -191,7 +193,8 @@ export default function Hero() {
         >
           <div className="section-container pb-[7svh] md:pb-[9svh]">
             <motion.p
-              className="mb-3 font-mono text-[11px] uppercase tracking-[0.1em] text-mist-muted md:text-xs md:tracking-[0.18em]"
+              data-build="type"
+              className="mb-3 w-fit font-mono text-[11px] uppercase tracking-[0.1em] text-mist-muted md:text-xs md:tracking-[0.18em]"
               initial={reduced ? false : { opacity: 0 }}
               animate={ready || reduced ? { opacity: 1 } : undefined}
               transition={{ duration: 0.8, delay: 1.1 }}
@@ -201,6 +204,7 @@ export default function Hero() {
 
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
               <p
+                data-build
                 className="whitespace-nowrap font-display text-[19vw] font-bold leading-[0.84] tracking-[-0.05em] text-mist md:text-[min(15vw,15svh)] lg:text-[min(10vw,16svh)]"
                 aria-hidden="true"
               >
@@ -228,7 +232,7 @@ export default function Hero() {
               </p>
 
               <div className="lg:w-[21rem] lg:shrink-0 lg:pb-[2vw]">
-                <p className="text-[15px] leading-relaxed text-mist/90 lg:text-[15px] [text-shadow:0_1px_12px_rgba(5,3,12,0.7)] md:text-base">
+                <p data-build className="text-[15px] leading-relaxed text-mist/90 lg:text-[15px] [text-shadow:0_1px_12px_rgba(241,238,232,0.9)] md:text-base">
                   {HERO.lines.map((line, i) => (
                     <MaskLine key={line} delay={nameEnd + 0.15 + i * 0.1} ready={ready} reduced={reduced} className="sm:whitespace-nowrap">
                       {line}
@@ -236,14 +240,15 @@ export default function Hero() {
                   ))}
                 </p>
                 <motion.div
-                  className="mt-5"
+                  data-build
+                  className="mt-5 w-fit"
                   initial={reduced ? false : { opacity: 0, y: 12 }}
                   animate={ready || reduced ? { opacity: 1, y: 0 } : undefined}
                   transition={{ duration: 0.7, delay: nameEnd + 0.6, ease: EASE }}
                 >
                   <a
                     href={HERO.cta.href}
-                    className="group inline-flex h-[50px] items-center gap-3 whitespace-nowrap rounded-full bg-flow-dim pl-6 pr-[6px] text-sm font-medium text-white shadow-[0_8px_30px_rgba(108,76,245,0.35)] transition-colors md:h-[52px] [@media(hover:hover)]:hover:bg-flow-deep"
+                    className="group inline-flex h-[50px] items-center gap-3 whitespace-nowrap rounded-full bg-flow pl-6 pr-[6px] text-sm font-medium text-white shadow-[0_8px_30px_rgba(232,88,42,0.3)] transition-colors md:h-[52px] [@media(hover:hover)]:hover:bg-flow-deep"
                   >
                     {HERO.cta.label}
                     <span className="flex h-[38px] w-[38px] items-center justify-center rounded-full bg-white text-flow-deep">
@@ -260,7 +265,7 @@ export default function Hero() {
           </div>
 
           <motion.p
-            className="absolute inset-x-0 bottom-3 hidden text-center font-mono text-xs text-mist-muted md:block"
+            className="absolute inset-x-0 bottom-20 hidden text-center font-mono text-xs text-mist-muted md:block lg:bottom-3 lg:left-auto lg:right-8 lg:text-right"
             initial={reduced ? false : { opacity: 0 }}
             animate={ready || reduced ? { opacity: 1 } : undefined}
             transition={{ duration: 0.8, delay: nameEnd + 1 }}

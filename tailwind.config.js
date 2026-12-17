@@ -3,29 +3,38 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
+      // Paleta "papel": tirada do centro da imagem de referência (papel, kraft,
+      // laranja, roxo e azul). Os nomes dos tokens mantêm-se: deep = fundo,
+      // mist = texto, flow = destaque principal, signal = destaque secundário.
       colors: {
         deep: {
-          DEFAULT: '#0A0713',
-          raised: '#110C1E',
-          card: '#171128',
-          border: '#2A2140',
+          DEFAULT: '#F1EEE8', // papel
+          raised: '#E9E3D8',
+          card: '#FBFAF6',
+          border: '#D8CDBA',
         },
         flow: {
-          DEFAULT: '#8F72FF',
-          dim: '#6C4CF5',
-          deep: '#5A3AE0',
-          glow: 'rgba(143, 114, 255, 0.15)',
+          DEFAULT: '#B93C0A', // laranja para texto e botões (contraste AA)
+          dim: '#E8582A', // laranja vivo, só decorativo
+          deep: '#9A3208',
+          glow: 'rgba(232, 88, 42, 0.14)',
         },
         signal: {
-          DEFAULT: '#E879F9',
-          dim: '#C026D3',
-          glow: 'rgba(232, 121, 249, 0.12)',
+          DEFAULT: '#6D4AE8', // roxo
+          dim: '#5B3BD6',
+          glow: 'rgba(109, 74, 232, 0.12)',
         },
         mist: {
-          DEFAULT: '#EDEAF5',
-          muted: '#A6A0BD',
-          faint: '#7A7393',
+          DEFAULT: '#1E1C1A', // tinta
+          muted: '#57514A',
+          faint: '#6E6559',
         },
+        azul: {
+          DEFAULT: '#2C86C2', // esboço da montagem
+          text: '#1F6FA6',
+        },
+        kraft: '#DCCBAE',
+        fita: '#F2A93B',
       },
       fontFamily: {
         display: ['Sora', 'system-ui', 'sans-serif'],
@@ -59,15 +68,15 @@ export default {
         },
       },
       backgroundImage: {
-        'grid-pattern': 'linear-gradient(rgba(143,114,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(143,114,255,0.03) 1px, transparent 1px)',
+        'grid-pattern': 'linear-gradient(rgba(30,28,26,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(30,28,26,0.05) 1px, transparent 1px)',
       },
       backgroundSize: {
         grid: '48px 48px',
       },
       boxShadow: {
-        'glow-sm': '0 0 20px rgba(143, 114, 255, 0.15)',
-        'glow-md': '0 0 40px rgba(143, 114, 255, 0.12), 0 0 80px rgba(143, 114, 255, 0.06)',
-        'glow-signal': '0 0 30px rgba(232, 121, 249, 0.15)',
+        'glow-sm': '0 0 20px rgba(232, 88, 42, 0.15)',
+        'glow-md': '0 0 40px rgba(232, 88, 42, 0.12), 0 0 80px rgba(232, 88, 42, 0.06)',
+        'glow-signal': '0 0 30px rgba(109, 74, 232, 0.15)',
       },
     },
   },

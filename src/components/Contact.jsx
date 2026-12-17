@@ -16,19 +16,19 @@ function ContactRow({ link, delay, reduced }) {
 
   const body = (
     <>
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-fita">
         <Icon size={18} aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[11px] font-medium uppercase tracking-wider text-mist-muted">
+        <span className="block text-[11px] font-medium uppercase tracking-wider text-deep/60">
           {link.label}
         </span>
-        <span className="block truncate text-sm font-semibold text-mist">{link.value}</span>
+        <span className="block truncate text-sm font-semibold text-deep">{link.value}</span>
       </span>
       {link.href && (
         <ArrowRight
           size={16}
-          className="shrink-0 text-mist-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-mist"
+          className="shrink-0 text-deep/60 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-deep"
           aria-hidden="true"
         />
       )}
@@ -36,7 +36,7 @@ function ContactRow({ link, delay, reduced }) {
   )
 
   const className =
-    'group flex items-center gap-4 rounded-2xl border border-white/10 bg-deep/40 p-4 backdrop-blur-sm transition-colors'
+    'group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 transition-colors'
 
   return (
     <motion.li {...fadeUp(reduced, delay)}>
@@ -44,7 +44,7 @@ function ContactRow({ link, delay, reduced }) {
         <a
           href={link.href}
           {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-          className={`${className} hover:border-white/25 hover:bg-deep/60`}
+          className={`${className} hover:border-white/25 hover:bg-white/10`}
         >
           {body}
         </a>
@@ -63,15 +63,16 @@ export default function Contact() {
       <div className="section-container">
         <motion.div
           {...fadeUp(reduced)}
-          className="relative overflow-hidden rounded-[2rem] border border-flow/25 bg-gradient-to-br from-[#2A1A63] via-[#1B1240] to-deep-raised p-7 sm:p-10 lg:p-14"
+          data-build
+          className="relative overflow-hidden rounded-[2rem] bg-mist p-7 text-deep sm:p-10 lg:p-14"
         >
           {/* Luzes de fundo */}
           <div
-            className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-flow/30 blur-[100px]"
+            className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-flow-dim/35 blur-[100px]"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-signal/15 blur-[100px]"
+            className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-signal/30 blur-[100px]"
             aria-hidden="true"
           />
           <div
@@ -81,24 +82,28 @@ export default function Contact() {
 
           <div className="relative grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-flow">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-flow-dim">
                 {CONTACT_CTA.label}
               </p>
-              <h2 id="contact-heading" className="font-display text-display-lg font-semibold text-white">
+              <h2 id="contact-heading" className="font-display text-display-lg font-semibold text-deep">
                 {CONTACT_CTA.title}
               </h2>
-              <p className="mt-4 max-w-md text-base leading-relaxed text-mist-muted">{CONTACT_CTA.text}</p>
+              <p className="mt-4 max-w-md text-base leading-relaxed text-deep/75">{CONTACT_CTA.text}</p>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href={`mailto:${CONTACT.email}`}
-                  className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-deep transition-colors hover:bg-mist"
+                  className="inline-flex items-center gap-2 rounded-lg bg-flow-dim px-5 py-2.5 text-sm font-semibold text-mist transition-colors hover:bg-fita"
                 >
                   Enviar email
                   <ArrowRight size={16} aria-hidden="true" />
                 </a>
                 {PROFILE.cv && (
-                  <a href={PROFILE.cv} download className="btn-secondary">
+                  <a
+                    href={PROFILE.cv}
+                    download
+                    className="inline-flex items-center gap-2 rounded-lg border border-deep/30 px-5 py-2.5 text-sm font-semibold text-deep transition-colors hover:border-deep hover:bg-deep/10"
+                  >
                     Descarregar CV
                     <Download size={16} aria-hidden="true" />
                   </a>

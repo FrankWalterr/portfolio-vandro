@@ -22,7 +22,7 @@ function Portrait() {
   return (
     <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
       <div
-        className="absolute -inset-6 rounded-[2.5rem] bg-[radial-gradient(circle_at_50%_40%,rgba(143,114,255,0.35),transparent_65%)] blur-2xl"
+        className="absolute -inset-6 rounded-[2.5rem] bg-[radial-gradient(circle_at_50%_40%,rgba(242,169,59,0.35),transparent_65%)] blur-2xl"
         aria-hidden="true"
       />
       <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-deep-border bg-gradient-to-b from-deep-card to-deep-raised">
@@ -111,6 +111,7 @@ export default function About() {
               {ABOUT_PARAGRAPHS.map((paragraph, i) => (
                 <motion.p
                   key={i}
+                  data-build
                   {...fadeUp(reduced, i * 0.1)}
                   className="text-base leading-relaxed text-mist-muted"
                 >
@@ -121,13 +122,14 @@ export default function About() {
 
             <motion.p
               {...fadeUp(reduced, 0.3)}
-              className="mt-8 font-script text-4xl text-flow"
+              data-build
+              className="mt-8 w-fit font-script text-4xl text-flow"
               aria-hidden="true"
             >
               {PROFILE.signature}
             </motion.p>
 
-            <motion.div {...fadeUp(reduced, 0.4)} className="mt-8 flex flex-wrap gap-3">
+            <motion.div {...fadeUp(reduced, 0.4)} data-build className="mt-8 flex w-fit flex-wrap gap-3">
               <a href="#projetos" className="btn-primary">
                 Ver projetos
                 <ArrowRight size={16} aria-hidden="true" />
@@ -141,7 +143,7 @@ export default function About() {
             </motion.div>
           </div>
 
-          <motion.div {...fadeUp(reduced, 0.15)} className="lg:col-span-5">
+          <motion.div {...fadeUp(reduced, 0.15)} data-build className="lg:col-span-5">
             <Portrait />
           </motion.div>
         </div>

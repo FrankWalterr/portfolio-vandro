@@ -5,10 +5,12 @@ import About from './components/About'
 import Experience from './components/Experience'
 import Stack from './components/Stack'
 import Projects from './components/Projects'
+import Videos from './components/Videos'
 import Timeline from './components/Timeline'
 import Certifications from './components/Certifications'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import BuildDirector from './components/BuildDirector'
 
 export default function App() {
   return (
@@ -25,6 +27,7 @@ export default function App() {
         <About />
         <Services />
         <Projects />
+        <Videos />
         <Experience />
         <Stack />
         <Timeline />
@@ -32,6 +35,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <BuildDirector />
     </>
   )
 }

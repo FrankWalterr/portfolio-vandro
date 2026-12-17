@@ -162,6 +162,9 @@ export const PROJECTS = [
   },
   {
     id: 'porto-ressano',
+    image: '/projects/porto-ressano.webp',
+    imageAlt:
+      'Ilustração do Corredor de Maputo: mapa com camiões em trânsito entre o Porto de Maputo e Ressano Garcia, lista de camiões activos, integração Spring Boot ↔ FastAPI e fila RabbitMQ',
     category: 'software',
     name: 'Sistema Integrado Porto de Maputo – Ressano Garcia',
     description:
@@ -171,6 +174,9 @@ export const PROJECTS = [
   },
   {
     id: 'apps-mobile',
+    image: '/projects/apps-mobile.webp',
+    imageAlt:
+      'Ilustração de uma aplicação mobile em React Native: lista de encomendas com estados e ecrã de seguimento com mapa, chegada prevista e etapas da entrega',
     category: 'software',
     name: 'Aplicações Mobile',
     description:
@@ -180,6 +186,9 @@ export const PROJECTS = [
   },
   {
     id: 'dashboard-bi',
+    image: '/projects/dashboard-bi.webp',
+    imageAlt:
+      'Ilustração de um painel Metabase de operações: indicadores, gráfico de operações por mês, distribuição por categoria e consulta SQL',
     category: 'software',
     name: 'Dashboard BI',
     description:
@@ -189,6 +198,10 @@ export const PROJECTS = [
   },
   {
     id: 'videos-promocionais',
+    video: '/projects/videos-promocionais.mp4',
+    image: '/projects/videos-promocionais.webp',
+    imageAlt:
+      'Animação de uma montagem de vídeo promocional: pré-visualização com o título «A sua marca em movimento», correcção de cor e linha de tempo com as cenas',
     category: 'audiovisual',
     name: 'Produção de vídeos promocionais',
     description:
@@ -198,6 +211,10 @@ export const PROJECTS = [
   },
   {
     id: 'reels-shorts',
+    video: '/projects/reels-shorts.mp4',
+    image: '/projects/reels-shorts.webp',
+    imageAlt:
+      'Animação de três telemóveis com conteúdo vertical para Instagram Reels, TikTok e YouTube Shorts, com visualizações a subir',
     category: 'audiovisual',
     name: 'Reels e Shorts para redes sociais',
     description:
@@ -207,6 +224,9 @@ export const PROJECTS = [
   },
   {
     id: 'posts-banners',
+    image: '/projects/posts-banners.webp',
+    imageAlt:
+      'Três posts para redes sociais: o 25 de Junho, Dia da Independência de Moçambique, uma promoção Spotify Premium e o Dia das Crianças para a ZSystems',
     category: 'audiovisual',
     name: 'Design de posts e banners',
     description:
@@ -216,21 +236,15 @@ export const PROJECTS = [
   },
   {
     id: 'identidades-visuais',
+    image: '/projects/identidades-visuais.webp',
+    imageAlt:
+      'Identidade visual da ZSystems: logótipo em versão clara e escura e paleta de cores',
     category: 'audiovisual',
     name: 'Criação de identidades visuais',
     description:
       'Logotipos, paletas de cor e sistemas visuais completos para marcas e projectos, da concepção à aplicação.',
     technologies: ['Illustrator', 'Photoshop', 'Canva'],
     domain: 'Branding',
-  },
-  {
-    id: 'conteudos-eventos',
-    category: 'audiovisual',
-    name: 'Produção de conteúdos audiovisuais para eventos e projetos',
-    description:
-      'Captação e edição de material para eventos, coberturas e projectos especiais: vídeo, áudio e entrega final polida.',
-    technologies: ['Premiere Pro', 'Sony Vegas Pro', 'FL Studio'],
-    domain: 'Eventos',
   },
 ]
 
@@ -287,6 +301,7 @@ export const HERO = {
   timeZone: 'Africa/Maputo',
   status: 'Disponível para emprego & estágio',
   hint: '[ role para entrar ]',
+  photo: '/vandro-recorte.webp', // foto recortada (fundo transparente)
 }
 
 export const ABOUT_PARAGRAPHS = [
@@ -356,3 +371,33 @@ export const CONTACT_CTA = {
   title: 'Tens um projeto em mente?',
   text: 'Estou à procura de emprego ou estágio como Desenvolvedor de Software e aberto a novos projetos em Moçambique, na África Austral e em remoto.',
 }
+
+// Vídeos (ficheiros locais em /public/videos, formato vertical 9:16)
+export const VIDEOS_INTRO = {
+  label: 'Vídeos',
+  title: 'Trabalho audiovisual',
+  description: 'Vídeos verticais pensados para redes sociais. Carrega em reproduzir para ver.',
+}
+
+export const VIDEOS = [
+  {
+    id: 'zsystems-camisas',
+    title: 'Camisas Z-Systems',
+    type: 'Vídeo promocional',
+    duration: '0:29',
+    description: 'Promoção das camisas da Z-Systems em formato vertical para redes sociais.',
+    src: '/videos/zsystems-camisas.mp4',
+    poster: '/videos/zsystems-camisas.jpg',
+    hasAudio: false, // o ficheiro original não tem faixa de áudio
+  },
+  {
+    id: 'promo-noivado',
+    title: 'Noivado de Albertina & Crimildo',
+    type: 'Promo de evento',
+    duration: '0:31',
+    description: 'Vídeo promocional do noivado, com ritmo e narrativa pensados para partilhar.',
+    src: '/videos/promo-noivado.mp4',
+    poster: '/videos/promo-noivado.jpg',
+    hasAudio: true,
+  },
+]

@@ -5,8 +5,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { NAV_LINKS } from '../data/content'
 import { useActiveSection } from '../hooks/useActiveSection'
 
-// 'hero' é observado para que nenhum link fique activo no topo da página
-const SECTION_IDS = ['hero', ...NAV_LINKS.map(({ href }) => href.slice(1))]
+// 'hero' e 'videos' (sem link próprio) são observados para que nenhum link fique
+// activo por engano enquanto estão no ecrã
+const SECTION_IDS = ['hero', 'videos', ...NAV_LINKS.map(({ href }) => href.slice(1))]
 const HEADER_OFFSET = 72
 
 export default function Navbar() {
@@ -79,7 +80,7 @@ export default function Navbar() {
             window.history.pushState(null, '', '#')
           }}
         >
-          <img src="/logo.png" alt="" width="338" height="120" className="h-7 w-auto md:h-8" />
+          <img src="/logo.png" alt="" width="338" height="120" className="h-7 w-auto brightness-0 md:h-8" />
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">

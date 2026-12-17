@@ -3,3 +3,6 @@ dist
 .DS_Store
 *.local
 .env
+
+# Originais dos vídeos (as versões servidas estão em public/videos)
+/videos/

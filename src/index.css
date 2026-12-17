@@ -28,7 +28,7 @@
   }
 
   ::selection {
-    @apply bg-flow/40 text-white;
+    @apply bg-flow-dim/25 text-mist;
   }
 
   :focus-visible {
@@ -56,7 +56,7 @@
   }
 
   .btn-primary {
-    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-flow-dim px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300;
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-flow px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300;
   }
 
   .btn-primary::before {
@@ -66,7 +66,7 @@
 
   .btn-primary:hover {
     @apply bg-flow-deep;
-    box-shadow: 0 0 20px rgba(143, 114, 255, 0.15);
+    box-shadow: 0 0 20px rgba(232, 88, 42, 0.15);
   }
 
   .btn-primary:hover::before {
@@ -82,7 +82,7 @@
   }
 
   .btn-secondary:hover {
-    box-shadow: 0 0 20px rgba(143, 114, 255, 0.15);
+    box-shadow: 0 0 20px rgba(232, 88, 42, 0.15);
   }
 
   .card-surface {
@@ -95,8 +95,8 @@
   }
 
   .about-card:hover {
-    border-left-color: rgba(143, 114, 255, 0.9);
-    box-shadow: -4px 0 24px rgba(143, 114, 255, 0.12), 0 8px 32px rgba(143, 114, 255, 0.07);
+    border-left-color: rgba(232, 88, 42, 0.9);
+    box-shadow: -4px 0 24px rgba(232, 88, 42, 0.12), 0 8px 32px rgba(232, 88, 42, 0.07);
   }
 
   .glow-card::before {
@@ -105,7 +105,7 @@
     inset: 0;
     background: radial-gradient(
       500px circle at var(--glow-x, 50%) var(--glow-y, 50%),
-      rgba(143, 114, 255, 0.14),
+      rgba(232, 88, 42, 0.14),
       transparent 42%
     );
     opacity: 0;
@@ -122,7 +122,7 @@
     background: linear-gradient(
       135deg,
       transparent 40%,
-      rgba(143, 114, 255, 0.08) 50%,
+      rgba(232, 88, 42, 0.08) 50%,
       transparent 60%
     );
     opacity: 0;
@@ -137,11 +137,11 @@
   }
 
   .glow-card:hover {
-    border-color: rgba(143, 114, 255, 0.28);
+    border-color: rgba(232, 88, 42, 0.28);
     box-shadow:
-      0 0 30px rgba(143, 114, 255, 0.08),
-      0 0 60px rgba(143, 114, 255, 0.04),
-      inset 0 1px 0 rgba(143, 114, 255, 0.06);
+      0 0 30px rgba(232, 88, 42, 0.08),
+      0 0 60px rgba(232, 88, 42, 0.04),
+      inset 0 1px 0 rgba(232, 88, 42, 0.06);
   }
 
   .nav-link {
@@ -151,7 +151,7 @@
   .nav-link::after {
     content: '';
     @apply absolute bottom-0 left-1/2 h-px w-0 -translate-x-1/2 bg-flow transition-all duration-300;
-    box-shadow: 0 0 8px rgba(143, 114, 255, 0.5);
+    box-shadow: 0 0 8px rgba(232, 88, 42, 0.5);
   }
 
   .nav-link:hover::after,
@@ -212,8 +212,8 @@
 
 .tech-grid {
   background-image:
-    linear-gradient(rgba(143, 114, 255, 0.38) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(143, 114, 255, 0.38) 1px, transparent 1px);
+    linear-gradient(rgba(44, 134, 194, 0.34) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(44, 134, 194, 0.34) 1px, transparent 1px);
   background-size: 64px 64px;
   animation: grid-advance 2.4s linear infinite;
   mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 55%, transparent 100%),
@@ -246,8 +246,8 @@
 
 .film-grain {
   background-size: 160px 160px;
-  mix-blend-mode: soft-light;
-  opacity: 0.18;
+  mix-blend-mode: multiply;
+  opacity: 0.1;
   animation: grain-jump 0.9s steps(1) infinite;
 }
 
@@ -263,4 +263,123 @@
   .drift {
     transform: translateX(calc(var(--x) * 100vw + (var(--x) - 1) * 100%));
   }
+}
+
+/* ---------- Montagem ao vivo (BuildDirector) ---------- */
+.build-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 38;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.build-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 1.5px dashed rgba(44, 134, 194, 0.85);
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(135deg, rgba(44, 134, 194, 0.13) 0 1px, transparent 1px 9px),
+    rgba(241, 238, 232, 0.94);
+  transition: opacity 0.4s ease, background-color 0.4s ease, border-color 0.2s ease;
+}
+
+/* Texto: a caixa fica vazada e as letras aparecem por baixo */
+.build-box.is-type {
+  background: rgba(44, 134, 194, 0.05);
+  border-radius: 4px;
+}
+
+.build-box.is-building {
+  border-style: solid;
+  border-color: #e8582a;
+  background:
+    repeating-linear-gradient(135deg, rgba(232, 88, 42, 0.1) 0 1px, transparent 1px 9px),
+    rgba(241, 238, 232, 0.45);
+}
+
+.build-box.is-type.is-building {
+  background: transparent;
+}
+
+.build-box.is-built {
+  opacity: 0;
+}
+
+.build-size {
+  position: absolute;
+  left: -1px;
+  top: -19px;
+  padding: 1px 6px;
+  border-radius: 4px 4px 4px 0;
+  background: #2c86c2;
+  color: #fff;
+  font: 500 10px/16px 'IBM Plex Mono', ui-monospace, monospace;
+  white-space: nowrap;
+}
+
+.build-box.is-building .build-size {
+  background: #e8582a;
+}
+
+.build-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  filter: drop-shadow(0 2px 3px rgba(30, 28, 26, 0.25));
+}
+
+.build-cursor span {
+  margin-top: 13px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--agent);
+  color: #fff;
+  font: 600 10px/16px 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+.build-hud {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  z-index: 39;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 24px);
+  transform: translateX(-50%);
+  padding: 7px 8px 7px 14px;
+  border-radius: 999px;
+  background: rgba(30, 28, 26, 0.92);
+  color: #f1eee8;
+  font: 500 11px/1 'IBM Plex Mono', ui-monospace, monospace;
+  box-shadow: 0 10px 30px rgba(30, 28, 26, 0.25);
+  backdrop-filter: blur(6px);
+}
+
+.build-hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(241, 238, 232, 0.12);
+  color: #f1eee8;
+  transition: background-color 0.2s ease;
+}
+
+.build-hud-btn:hover {
+  background: rgba(241, 238, 232, 0.24);
+}
+
+.build-hud-btn:focus-visible {
+  outline: 2px solid #f2a93b;
+  outline-offset: 2px;
 }
