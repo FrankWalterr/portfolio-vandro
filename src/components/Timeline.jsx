@@ -53,15 +53,15 @@ function TimelineEntry({ item, index, reduced }) {
           isLeft ? 'md:mr-[56%]' : 'md:ml-[56%]'
         }`}
       >
-        <span
-          className={`mb-3 block font-display text-3xl font-bold md:hidden ${
-            item.current ? 'text-flow' : 'text-mist-faint'
-          }`}
-        >
-          {item.year}
-        </span>
-
         <div className="relative z-[1] p-5 sm:p-6">
+          <span
+            className={`mb-3 block font-display text-3xl font-bold md:hidden ${
+              item.current ? 'text-flow' : 'text-mist-faint'
+            }`}
+          >
+            {item.year}
+          </span>
+
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="font-display text-base font-semibold text-mist sm:text-lg">{item.title}</h3>
             {item.current && (

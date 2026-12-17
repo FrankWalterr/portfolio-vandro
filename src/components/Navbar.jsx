@@ -4,7 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { NAV_LINKS } from '../data/content'
 import { useActiveSection } from '../hooks/useActiveSection'
 
-const SECTION_IDS = NAV_LINKS.map(({ href }) => href.slice(1))
+// 'hero' é observado para que nenhum link fique activo no topo da página
+const SECTION_IDS = ['hero', ...NAV_LINKS.map(({ href }) => href.slice(1))]
 const HEADER_OFFSET = 72
 
 export default function Navbar() {
