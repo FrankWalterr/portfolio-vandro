@@ -29,6 +29,21 @@ npm run preview
 2. Framework preset: Vite
 3. Deploy automático — subdomínio sugerido: `vandro-correia.vercel.app`
 
+## Domínio e SEO
+
+O domínio público está definido em `vite.config.js` (`DEFAULT_SITE_URL`, actualmente
+`https://vandro-correia.vercel.app`). Para o mudar sem editar código, definir
+`VITE_SITE_URL` em `.env.local` ou nas variáveis de ambiente da Vercel.
+
+No build, o plugin `portfolio-seo`:
+
+- substitui `%SITE_URL%` no `index.html` (canonical, `og:url`, `og:image`, `twitter:image`);
+- injecta dados estruturados JSON-LD (`Person`) a partir de `CONTACT` em `src/data/content.js`;
+- gera `robots.txt` e `sitemap.xml` em `dist/`.
+
+A imagem de partilha `public/og-image.png` (1200×630) é gerada a partir de
+`scripts/og-image.html` com Chrome/Edge em modo headless (comando no topo desse ficheiro).
+
 ## Adicionar screenshots e links aos projetos
 
 Cada projeto em `src/data/content.js` (`PROJECTS`) aceita campos opcionais:

@@ -1,0 +1,90 @@
+<!doctype html>
+<!--
+  Fonte da imagem de partilha (public/og-image.png, 1200×630).
+  Para regenerar (Chrome ou Edge):
+    chrome --headless --hide-scrollbars --window-size=1200,630 \
+      --screenshot=public/og-image.png scripts/og-image.html
+-->
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        position: relative;
+        background: #0B1420;
+        color: #E8EDF4;
+        font-family: Inter, system-ui, sans-serif;
+      }
+      .grid {
+        position: absolute; inset: 0;
+        background-image:
+          linear-gradient(rgba(45,212,191,0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(45,212,191,0.05) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+      .glow-a { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 15% 0%, rgba(45,212,191,0.16), transparent 60%); }
+      .glow-b { position: absolute; inset: 0; background: radial-gradient(ellipse 55% 60% at 100% 70%, rgba(245,158,11,0.10), transparent 60%); }
+      .content {
+        position: absolute; inset: 0;
+        padding: 72px 80px;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .brand { display: flex; align-items: center; gap: 14px; font-family: Sora, sans-serif; font-weight: 700; font-size: 24px; }
+      .brand .logo { width: 48px; height: 48px; border-radius: 12px; background: rgba(45,212,191,0.12); color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+      .brand .dot { color: #2DD4BF; }
+      h1 { font-family: Sora, sans-serif; font-weight: 700; font-size: 92px; line-height: 1.02; letter-spacing: -0.02em; }
+      h1 span { background: linear-gradient(90deg, #2DD4BF, #F59E0B); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .role { margin-top: 18px; font-family: Sora, sans-serif; font-weight: 500; font-size: 32px; color: #94A3B8; }
+      .role i { font-style: normal; color: rgba(45,212,191,0.5); margin: 0 14px; }
+      .chips { margin-top: 32px; display: flex; gap: 12px; }
+      .chip { border: 1px solid #243B55; background: rgba(19,32,51,0.7); color: #CBD5E1; border-radius: 8px; padding: 8px 16px; font-size: 20px; font-weight: 500; }
+      .footer { display: flex; justify-content: space-between; align-items: center; font-size: 22px; color: #94A3B8; }
+      .status { display: flex; align-items: center; gap: 12px; color: #2DD4BF; font-family: Sora, sans-serif; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; font-size: 18px; }
+      .status b { width: 12px; height: 12px; border-radius: 50%; background: #2DD4BF; box-shadow: 0 0 12px rgba(45,212,191,0.8); }
+      .loc { color: #64748B; }
+      .graph { position: absolute; right: 70px; top: 60px; width: 330px; height: 330px; opacity: 0.9; }
+    </style>
+  </head>
+  <body>
+    <div class="grid"></div>
+    <div class="glow-a"></div>
+    <div class="glow-b"></div>
+
+    <svg class="graph" viewBox="0 0 100 100" aria-hidden="true">
+      <g stroke="#243B55" stroke-width="0.6">
+        <line x1="50" y1="20" x2="85" y2="45" /><line x1="50" y1="20" x2="15" y2="45" />
+        <line x1="50" y1="20" x2="25" y2="75" /><line x1="85" y1="45" x2="75" y2="80" />
+        <line x1="25" y1="75" x2="15" y2="45" /><line x1="75" y1="80" x2="15" y2="45" />
+      </g>
+      <circle cx="50" cy="20" r="4" fill="#2DD4BF" />
+      <g fill="#132033" stroke="#F59E0B" stroke-width="0.8">
+        <circle cx="85" cy="45" r="3" /><circle cx="75" cy="80" r="3" />
+        <circle cx="25" cy="75" r="3" /><circle cx="15" cy="45" r="3" />
+      </g>
+    </svg>
+
+    <div class="content">
+      <div class="brand"><div class="logo">VC</div><span>Vandro<span class="dot">.</span></span></div>
+
+      <div>
+        <h1>Vandro <span>Correia</span></h1>
+        <p class="role">Desenvolvedor de Software<i>·</i>UX/UI Designer</p>
+        <div class="chips">
+          <span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">React</span>
+          <span class="chip">FastAPI</span><span class="chip">MySQL</span>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="status"><b></b>Disponível para emprego &amp; estágio</div>
+        <div class="loc">Moçambique</div>
+      </div>
+    </div>
+  </body>
+</html>
