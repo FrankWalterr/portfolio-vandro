@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Clapperboard, Code2, ExternalLink, Github, ImageIcon } from 'lucide-react'
+import { Clapperboard, Code2, ExternalLink, Github } from 'lucide-react'
 import SectionHeading from './SectionHeading'
 import { fadeUp } from '../utils/motion'
 import { PROJECTS, PROJECT_CATEGORIES } from '../data/content'
@@ -12,33 +12,31 @@ const ACCENT = {
     badge: 'bg-flow/10 text-flow',
     icon: Code2,
     hover: 'group-hover:text-flow',
-    gradient: 'from-flow/10 via-flow/5 to-transparent',
+    gradient: 'from-flow/30 via-deep-raised to-deep-raised',
     bar: 'bg-flow',
   },
   audiovisual: {
     badge: 'bg-signal/10 text-signal',
     icon: Clapperboard,
     hover: 'group-hover:text-signal',
-    gradient: 'from-signal/10 via-signal/5 to-transparent',
+    gradient: 'from-signal/25 via-deep-raised to-deep-raised',
     bar: 'bg-signal',
   },
 }
 
 function ProjectImagePlaceholder({ domain, categoryId }) {
   const accent = ACCENT[categoryId]
+  const Icon = accent.icon
 
   return (
-    <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-deep-raised" aria-hidden="true">
-      <div className={`absolute inset-0 bg-gradient-to-br opacity-90 transition-transform duration-700 group-hover:scale-110 ${accent.gradient}`} />
-      <div
-        className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{
-          background: `radial-gradient(circle, ${categoryId === 'software' ? 'rgba(45,212,191,0.18)' : 'rgba(245,158,11,0.18)'}, transparent 70%)`,
-        }}
-      />
-      <div className={`relative flex flex-col items-center gap-1.5 transition-all duration-300 group-hover:scale-110 ${accent.hover} text-mist-faint`}>
-        <ImageIcon size={22} strokeWidth={1.5} />
-        <span className="text-[9px] font-bold uppercase tracking-widest">{domain}</span>
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden" aria-hidden="true">
+      <div className={`absolute inset-0 bg-gradient-to-br transition-transform duration-700 group-hover:scale-110 ${accent.gradient}`} />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(143,114,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(143,114,255,0.08)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(circle_at_50%_50%,black,transparent_75%)]" />
+      <div className={`relative flex flex-col items-center gap-2 text-mist-faint transition-all duration-300 group-hover:scale-110 ${accent.hover}`}>
+        <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-mist/10 bg-deep/40 backdrop-blur-sm">
+          <Icon size={22} strokeWidth={1.5} />
+        </span>
+        <span className="text-[10px] font-semibold uppercase tracking-[0.2em]">{domain}</span>
       </div>
     </div>
   )
@@ -52,7 +50,7 @@ function ProjectMedia({ project }) {
   }
 
   return (
-    <div className="relative aspect-[4/3] overflow-hidden bg-deep-raised">
+    <div className="relative h-full w-full">
       <img
         src={project.image}
         alt={project.imageAlt || `Captura de ecrã de ${project.name}`}
@@ -61,7 +59,6 @@ function ProjectMedia({ project }) {
         onError={() => setFailed(true)}
         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep-card/60 to-transparent" aria-hidden="true" />
     </div>
   )
 }
@@ -102,53 +99,49 @@ function ProjectLinks({ project }) {
   )
 }
 
-function ProjectCard({ project, index, reduced }) {
+function ProjectCard({ project, index, number, featured, reduced }) {
   const { onMouseMove, onMouseLeave } = useGlowHandlers()
   const accent = ACCENT[project.category]
-  const Icon = accent.icon
 
   return (
     <motion.article
-      initial={reduced ? {} : { opacity: 0, y: 32, scale: 0.94 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      initial={reduced ? {} : { opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.55, delay: index * 0.05, type: 'spring', stiffness: 200 }}
-      whileHover={reduced ? {} : { y: -8, scale: 1.025 }}
+      transition={{ duration: 0.55, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={reduced ? {} : { y: -8 }}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
-      className="glow-card group flex h-full flex-col overflow-hidden"
+      className="glow-card group flex h-full flex-col p-3"
     >
-      <div className={`h-0.5 w-0 transition-all duration-500 group-hover:w-full ${accent.bar}`} />
-
-      <ProjectMedia project={project} />
-
-      <div className="relative z-[1] flex flex-1 flex-col p-4 sm:p-5">
-        <span className={`mb-2 inline-flex w-fit items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${accent.badge}`}>
-          <Icon size={10} aria-hidden="true" />
-          {project.category === 'software' ? 'Software' : 'Audiovisual'}
+      <div
+        className={`relative z-[1] overflow-hidden rounded-xl border border-deep-border/70 bg-deep-raised ${
+          featured ? 'aspect-[4/3] lg:aspect-[16/7]' : 'aspect-[4/3]'
+        }`}
+      >
+        <ProjectMedia project={project} />
+        <span className="absolute left-3 top-3 rounded-md border border-mist/10 bg-deep/70 px-2 py-0.5 font-mono text-[11px] text-mist backdrop-blur-sm">
+          {String(number).padStart(2, '0')}
         </span>
+      </div>
 
-        <h3 className={`font-display text-sm font-semibold leading-snug text-mist transition-colors duration-300 sm:text-base ${accent.hover}`}>
+      <div className="relative z-[1] flex flex-1 flex-col px-2 pb-2 pt-4">
+        <h3 className={`font-display text-base font-semibold leading-snug text-mist transition-colors duration-300 ${accent.hover}`}>
           {project.name}
         </h3>
-
-        <p className="mt-2 flex-1 text-xs leading-relaxed text-mist-muted transition-colors duration-300 group-hover:text-mist/85 sm:text-sm">
-          {project.description}
+        <p className="mt-1 text-xs text-mist-faint">
+          {project.category === 'software' ? 'Software' : 'Audiovisual'} · {project.domain}
         </p>
 
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-mist-muted">{project.description}</p>
+
         <ul className="mt-4 flex flex-wrap gap-1.5" role="list" aria-label="Tecnologias">
-          {project.technologies.map((tech, i) => (
-            <motion.li
-              key={tech}
-              initial={reduced ? {} : { opacity: 0, scale: 0.85 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 + i * 0.04 }}
-            >
-              <span className="chip text-[9px] transition-all duration-300 group-hover:border-flow/30 group-hover:text-mist sm:text-[10px]">
+          {project.technologies.map((tech) => (
+            <li key={tech}>
+              <span className="chip text-[10px] transition-colors duration-300 group-hover:border-flow/30 group-hover:text-mist">
                 {tech}
               </span>
-            </motion.li>
+            </li>
           ))}
         </ul>
 
@@ -181,10 +174,16 @@ function ProjectGroup({ category, projects, startDelay, reduced, isFirst, startI
         </span>
       </motion.div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:gap-5">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project, i) => (
-          <div key={project.id} className="h-full">
-            <ProjectCard project={project} index={startIndex + i} reduced={reduced} />
+          <div key={project.id} className={`h-full ${i === 0 ? 'lg:col-span-2' : ''}`}>
+            <ProjectCard
+              project={project}
+              index={i}
+              number={startIndex + i + 1}
+              featured={i === 0}
+              reduced={reduced}
+            />
           </div>
         ))}
       </div>
@@ -210,8 +209,8 @@ export default function Projects() {
       <div className="section-container">
         <SectionHeading
           id="projects-heading"
-          label="Projetos"
-          title="O que construí"
+          label="Trabalho em destaque"
+          title="Alguns dos meus projetos"
           description="Software e produção audiovisual organizados por área, com entregas concretas em cada card."
         />
 

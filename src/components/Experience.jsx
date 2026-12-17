@@ -66,7 +66,7 @@ function RoleCard({ role, index, reduced }) {
               href={role.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1.5 self-start text-sm font-medium text-flow transition-all duration-300 hover:text-flow-dim hover:drop-shadow-[0_0_8px_rgba(45,212,191,0.5)]"
+              className="inline-flex shrink-0 items-center gap-1.5 self-start text-sm font-medium text-flow transition-all duration-300 hover:text-flow-dim hover:drop-shadow-[0_0_8px_rgba(143,114,255,0.5)]"
             >
               {role.websiteLabel}
               <ExternalLink size={14} aria-hidden="true" />

@@ -28,7 +28,7 @@
   }
 
   ::selection {
-    @apply bg-flow/30 text-mist;
+    @apply bg-flow/40 text-white;
   }
 
   :focus-visible {
@@ -37,6 +37,12 @@
 }
 
 @layer components {
+  /* Corta o que as animações de entrada deslocam para o lado (sem criar scroll,
+     por isso o sticky da abertura continua a funcionar) */
+  main {
+    overflow-x: clip;
+  }
+
   .section-container {
     @apply mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8;
   }
@@ -50,7 +56,7 @@
   }
 
   .btn-primary {
-    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-flow px-5 py-2.5 text-sm font-semibold text-deep transition-all duration-300;
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-flow-dim px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300;
   }
 
   .btn-primary::before {
@@ -59,8 +65,8 @@
   }
 
   .btn-primary:hover {
-    @apply bg-flow-dim;
-    box-shadow: 0 0 20px rgba(45, 212, 191, 0.15);
+    @apply bg-flow-deep;
+    box-shadow: 0 0 20px rgba(143, 114, 255, 0.15);
   }
 
   .btn-primary:hover::before {
@@ -72,15 +78,15 @@
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-deep-border bg-transparent px-5 py-2.5 text-sm font-semibold text-mist transition-all duration-300 hover:border-flow/40 hover:bg-flow-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flow;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-mist/25 bg-transparent px-5 py-2.5 text-sm font-semibold text-mist transition-all duration-300 hover:border-flow/40 hover:bg-flow-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flow;
   }
 
   .btn-secondary:hover {
-    box-shadow: 0 0 20px rgba(45, 212, 191, 0.15);
+    box-shadow: 0 0 20px rgba(143, 114, 255, 0.15);
   }
 
   .card-surface {
-    @apply rounded-xl border border-deep-border bg-deep-card/80 backdrop-blur-sm transition-all duration-300;
+    @apply rounded-2xl border border-deep-border/80 bg-deep-card/70 backdrop-blur-sm transition-all duration-300;
   }
 
   .glow-card {
@@ -89,8 +95,8 @@
   }
 
   .about-card:hover {
-    border-left-color: rgba(45, 212, 191, 0.9);
-    box-shadow: -4px 0 24px rgba(45, 212, 191, 0.12), 0 8px 32px rgba(45, 212, 191, 0.07);
+    border-left-color: rgba(143, 114, 255, 0.9);
+    box-shadow: -4px 0 24px rgba(143, 114, 255, 0.12), 0 8px 32px rgba(143, 114, 255, 0.07);
   }
 
   .glow-card::before {
@@ -99,7 +105,7 @@
     inset: 0;
     background: radial-gradient(
       500px circle at var(--glow-x, 50%) var(--glow-y, 50%),
-      rgba(45, 212, 191, 0.14),
+      rgba(143, 114, 255, 0.14),
       transparent 42%
     );
     opacity: 0;
@@ -116,7 +122,7 @@
     background: linear-gradient(
       135deg,
       transparent 40%,
-      rgba(45, 212, 191, 0.08) 50%,
+      rgba(143, 114, 255, 0.08) 50%,
       transparent 60%
     );
     opacity: 0;
@@ -131,11 +137,11 @@
   }
 
   .glow-card:hover {
-    border-color: rgba(45, 212, 191, 0.28);
+    border-color: rgba(143, 114, 255, 0.28);
     box-shadow:
-      0 0 30px rgba(45, 212, 191, 0.08),
-      0 0 60px rgba(45, 212, 191, 0.04),
-      inset 0 1px 0 rgba(45, 212, 191, 0.06);
+      0 0 30px rgba(143, 114, 255, 0.08),
+      0 0 60px rgba(143, 114, 255, 0.04),
+      inset 0 1px 0 rgba(143, 114, 255, 0.06);
   }
 
   .nav-link {
@@ -145,11 +151,17 @@
   .nav-link::after {
     content: '';
     @apply absolute bottom-0 left-1/2 h-px w-0 -translate-x-1/2 bg-flow transition-all duration-300;
-    box-shadow: 0 0 8px rgba(45, 212, 191, 0.5);
+    box-shadow: 0 0 8px rgba(143, 114, 255, 0.5);
   }
 
-  .nav-link:hover::after {
+  .nav-link:hover::after,
+  .nav-link-active::after {
     @apply w-3/4;
+  }
+
+  /* Links internos param abaixo da navbar fixa */
+  section[id] {
+    scroll-margin-top: 4.5rem;
   }
 
   .sr-only {
@@ -170,5 +182,85 @@
   .glow-card::after,
   .btn-primary::before {
     display: none;
+  }
+}
+
+/* Abertura: peças a derivar de fora da borda esquerda até fora da direita.
+   O atraso negativo (inline) põe cada peça no seu ponto de partida. */
+@keyframes drift {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+.drift {
+  animation-name: drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* Grelha do horizonte a avançar na direcção de quem vê, com as bordas desfeitas */
+@keyframes grid-advance {
+  to {
+    background-position: 0 64px;
+  }
+}
+
+.tech-grid {
+  background-image:
+    linear-gradient(rgba(143, 114, 255, 0.38) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 114, 255, 0.38) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: grid-advance 2.4s linear infinite;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 55%, transparent 100%),
+    linear-gradient(to right, transparent 0%, black 25%, black 75%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 55%, transparent 100%),
+    linear-gradient(to right, transparent 0%, black 25%, black 75%, transparent 100%);
+  -webkit-mask-composite: source-in;
+}
+
+@keyframes sun-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sun-spin {
+  animation: sun-spin 48s linear infinite;
+}
+
+/* Grão de filme: um ladrilho de ruído a saltar de posição */
+@keyframes grain-jump {
+  0% { background-position: 0 0; }
+  20% { background-position: -37px 21px; }
+  40% { background-position: 53px -44px; }
+  60% { background-position: -18px 66px; }
+  80% { background-position: 71px 9px; }
+  100% { background-position: 0 0; }
+}
+
+.film-grain {
+  background-size: 160px 160px;
+  mix-blend-mode: soft-light;
+  opacity: 0.18;
+  animation: grain-jump 0.9s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift,
+  .sun-spin,
+  .film-grain,
+  .tech-grid {
+    animation: none !important;
+  }
+
+  /* Sem deriva, cada peça fica parada no seu ponto do percurso */
+  .drift {
+    transform: translateX(calc(var(--x) * 100vw + (var(--x) - 1) * 100%));
   }
 }

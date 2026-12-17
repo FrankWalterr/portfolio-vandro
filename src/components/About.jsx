@@ -1,85 +1,145 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Sparkles } from 'lucide-react'
+import { ArrowRight, Download, FolderKanban, Cpu, GraduationCap, Shapes } from 'lucide-react'
 import SectionHeading from './SectionHeading'
 import { fadeUp } from '../utils/motion'
-import { ABOUT_PARAGRAPHS, EXPERIENCE_SUMMARY } from '../data/content'
+import { ABOUT, ABOUT_PARAGRAPHS, PROFILE, STATS } from '../data/content'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useGlowHandlers } from '../hooks/useGlowHandlers'
 
-export default function About() {
-  const reduced = useReducedMotion()
+const STAT_ICONS = {
+  projetos: FolderKanban,
+  tecnologias: Cpu,
+  anos: GraduationCap,
+  areas: Shapes,
+}
+
+// Sem foto (ou se falhar a carregar), mostra o monograma
+function Portrait() {
+  const [failed, setFailed] = useState(false)
+  const years = STATS.find((s) => s.id === 'anos')
+
+  return (
+    <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
+      <div
+        className="absolute -inset-6 rounded-[2.5rem] bg-[radial-gradient(circle_at_50%_40%,rgba(143,114,255,0.35),transparent_65%)] blur-2xl"
+        aria-hidden="true"
+      />
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-deep-border bg-gradient-to-b from-deep-card to-deep-raised">
+        {PROFILE.photo && !failed ? (
+          <img
+            src={PROFILE.photo}
+            alt={PROFILE.photoAlt}
+            loading="lazy"
+            decoding="async"
+            onError={() => setFailed(true)}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center" aria-hidden="true">
+            <div className="absolute inset-0 bg-grid-pattern bg-grid opacity-60" />
+            <span className="relative font-display text-[7rem] font-bold leading-none text-flow/25">VC</span>
+          </div>
+        )}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-deep/80 to-transparent" />
+      </div>
+
+      {years && (
+        <div className="absolute -right-2 bottom-8 rounded-2xl border border-deep-border bg-deep-card/90 px-5 py-4 backdrop-blur-md sm:-right-5">
+          <p className="font-display text-3xl font-semibold text-mist">
+            {years.value}
+            {years.suffix}
+          </p>
+          <p className="mt-1 text-xs leading-snug text-mist-muted">
+            Anos de
+            <br />
+            formação em TI
+          </p>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function StatCard({ stat, delay, reduced }) {
+  const Icon = STAT_ICONS[stat.id]
   const { onMouseMove, onMouseLeave } = useGlowHandlers()
 
   return (
-    <section id="sobre" className="section-padding border-t border-deep-border/50" aria-labelledby="about-heading">
+    <motion.li
+      {...fadeUp(reduced, delay)}
+      onMouseMove={onMouseMove}
+      onMouseLeave={onMouseLeave}
+      className="glow-card flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-5"
+    >
+      <span className="relative z-[1] flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-flow/20 bg-flow/10 text-flow">
+        <Icon size={20} aria-hidden="true" />
+      </span>
+      <div className="relative z-[1]">
+        <p className="font-display text-2xl font-semibold text-mist">
+          {stat.value}
+          {stat.suffix}
+        </p>
+        <p className="text-xs text-mist-muted">{stat.label}</p>
+      </div>
+    </motion.li>
+  )
+}
+
+export default function About() {
+  const reduced = useReducedMotion()
+
+  return (
+    <section id="sobre" className="section-padding" aria-labelledby="about-heading">
       <div className="section-container">
-        <div className="grid gap-12 lg:grid-cols-5 lg:gap-16">
-          <div className="lg:col-span-2">
-            <SectionHeading id="about-heading" label="Sobre mim" title="De ideias a sistemas funcionais" />
-          </div>
+        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <SectionHeading id="about-heading" label={ABOUT.label} title={ABOUT.title} className="!mb-8" />
 
-          <div className="space-y-6 lg:col-span-3">
-            {ABOUT_PARAGRAPHS.map((paragraph, i) => (
-              <motion.p
-                key={i}
-                {...fadeUp(reduced, i * 0.1)}
-                className="text-base leading-relaxed text-mist-muted sm:text-lg"
-              >
-                {paragraph}
-              </motion.p>
-            ))}
+            <div className="space-y-5">
+              {ABOUT_PARAGRAPHS.map((paragraph, i) => (
+                <motion.p
+                  key={i}
+                  {...fadeUp(reduced, i * 0.1)}
+                  className="text-base leading-relaxed text-mist-muted"
+                >
+                  {paragraph}
+                </motion.p>
+              ))}
+            </div>
 
-            <motion.div
-              initial={reduced ? {} : { opacity: 0, x: 50, rotateY: -8 }}
-              whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.7, delay: 0.1, type: 'spring', stiffness: 160 }}
-              whileHover={reduced ? {} : { y: -6, scale: 1.015 }}
-              onMouseMove={onMouseMove}
-              onMouseLeave={onMouseLeave}
-              className="about-card glow-card group relative mt-8 overflow-hidden border-l-2 border-l-flow p-5 sm:p-6"
-              style={{ perspective: 800 }}
+            <motion.p
+              {...fadeUp(reduced, 0.3)}
+              className="mt-8 font-script text-4xl text-flow"
+              aria-hidden="true"
             >
-              {!reduced && (
-                <>
-                  <motion.div
-                    className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-flow via-signal to-flow"
-                    animate={{ opacity: [0.3, 1, 0.3], scaleY: [0.85, 1, 0.85] }}
-                    transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-                    aria-hidden="true"
-                  />
-                  <motion.div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-flow/10 to-transparent"
-                    animate={{ x: ['-130%', '230%'] }}
-                    transition={{ duration: 3, repeat: Infinity, repeatDelay: 2, ease: 'easeInOut' }}
-                    aria-hidden="true"
-                  />
-                  <motion.div
-                    className="pointer-events-none absolute -right-4 -top-4 h-24 w-24 rounded-full bg-flow/5 blur-2xl"
-                    animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.6, 0.3] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                    aria-hidden="true"
-                  />
-                </>
-              )}
+              {PROFILE.signature}
+            </motion.p>
 
-              <div className="relative z-[1]">
-                <div className="mb-3 flex items-center gap-2">
-                  <motion.div
-                    animate={reduced ? {} : { rotate: [0, 15, -15, 0] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                  >
-                    <Sparkles size={16} className="text-flow" aria-hidden="true" />
-                  </motion.div>
-                  <p className="text-sm font-semibold uppercase tracking-wide text-flow">Experiência prática</p>
-                </div>
-                <p className="text-sm leading-relaxed text-mist-muted transition-colors duration-300 group-hover:text-mist">
-                  {EXPERIENCE_SUMMARY}
-                </p>
-              </div>
+            <motion.div {...fadeUp(reduced, 0.4)} className="mt-8 flex flex-wrap gap-3">
+              <a href="#projetos" className="btn-primary">
+                Ver projetos
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+              {PROFILE.cv && (
+                <a href={PROFILE.cv} download className="btn-secondary">
+                  Descarregar CV
+                  <Download size={16} aria-hidden="true" />
+                </a>
+              )}
             </motion.div>
           </div>
+
+          <motion.div {...fadeUp(reduced, 0.15)} className="lg:col-span-5">
+            <Portrait />
+          </motion.div>
         </div>
+
+        <ul className="mt-16 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" role="list">
+          {STATS.map((stat, i) => (
+            <StatCard key={stat.id} stat={stat} delay={i * 0.08} reduced={reduced} />
+          ))}
+        </ul>
       </div>
     </section>
   )

@@ -1,87 +1,271 @@
-import { motion } from 'framer-motion'
-import { ArrowDown, Mail } from 'lucide-react'
+import { useRef } from 'react'
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { ArrowRight } from 'lucide-react'
 import ConnectionGraph from './ConnectionGraph'
-import HeroBackground from './HeroBackground'
-import AvailabilityBanner from './AvailabilityBanner'
+import Layer from './abertura/Layer'
+import DriftField from './abertura/DriftField'
+import { CodePanel } from './abertura/CodePanel'
+import FilmGrain from './abertura/FilmGrain'
+import HudReadout from './abertura/HudReadout'
+import SunMark from './abertura/SunMark'
+import { HERO, PROJECTS, DEV_STACK } from '../data/content'
+import { LAYERS, PANELS, WALL } from '../data/heroScene'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { usePointerParallax } from '../hooks/usePointerParallax'
+import { useSceneReady } from '../hooks/useSceneReady'
+
+const EASE = [0.22, 1, 0.36, 1]
+const TECH_COUNT = new Set(Object.values(DEV_STACK).flat()).size
+const NO_IMAGES = []
+
+// Fundo nas cores do site: tinta no alto, brilho teal no canto e no horizonte,
+// um toque âmbar onde a grelha nasce.
+const SKY = {
+  background: [
+    'radial-gradient(circle at 86% 6%, rgba(143,114,255,0.16), transparent 34%)',
+    'radial-gradient(ellipse 70% 16% at 50% 60%, rgba(143,114,255,0.22), transparent 70%)',
+    'radial-gradient(ellipse 40% 10% at 50% 60%, rgba(232,121,249,0.12), transparent 70%)',
+    'linear-gradient(to bottom, #05030C 0%, #0A0713 30%, #120C24 52%, #1A1035 60%, #0A0713 100%)',
+  ].join(','),
+}
+const STARS = {
+  backgroundImage: [
+    'radial-gradient(1px 1px at 20px 30px, rgba(237,234,245,0.7), transparent)',
+    'radial-gradient(1px 1px at 130px 80px, rgba(237,234,245,0.5), transparent)',
+    'radial-gradient(1.5px 1.5px at 60px 150px, rgba(237,234,245,0.6), transparent)',
+    'radial-gradient(1px 1px at 190px 190px, rgba(143,114,255,0.6), transparent)',
+  ].join(','),
+  backgroundSize: '220px 220px',
+  maskImage: 'linear-gradient(to bottom, black 0%, transparent 55%)',
+  WebkitMaskImage: 'linear-gradient(to bottom, black 0%, transparent 55%)',
+}
+// Sombra parada atrás do texto
+const SHADE = {
+  background: [
+    'radial-gradient(ellipse 55% 34% at 24% 86%, rgba(5,3,12,0.62), transparent 72%)',
+    'radial-gradient(ellipse 38% 30% at 80% 84%, rgba(5,3,12,0.5), transparent 72%)',
+    'linear-gradient(to top, rgba(5,3,12,0.55), transparent 40%)',
+  ].join(','),
+}
+
+function MaskLine({ children, delay, ready, reduced, className = '' }) {
+  return (
+    <span className={`block overflow-hidden ${className}`}>
+      <motion.span
+        className="block"
+        initial={reduced ? false : { y: '105%' }}
+        animate={ready || reduced ? { y: 0 } : undefined}
+        transition={{ duration: 0.9, delay, ease: EASE }}
+      >
+        {children}
+      </motion.span>
+    </span>
+  )
+}
 
 export default function Hero() {
+  const ref = useRef(null)
   const reduced = useReducedMotion()
+  const ready = useSceneReady(NO_IMAGES)
+  const { mx, my } = usePointerParallax(!reduced)
 
-  const container = {
-    hidden: {},
-    show: { transition: { staggerChildren: reduced ? 0 : 0.1 } },
-  }
+  // Progresso da saída (0 a 1) durante o ecrã extra em que o palco fica preso
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 32, mass: 0.35 })
 
-  const item = {
-    hidden: reduced ? {} : { opacity: 0, y: 24 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-  }
+  const uiOpacity = useTransform(progress, [0, 0.3], [1, 0])
+  const uiY = useTransform(progress, (p) => -Math.min(p / 0.3, 1) * 120)
+  const hudOpacity = useTransform(progress, [0, 0.22], [1, 0])
+  const veil = useTransform(progress, [0.55, 0.9], [0, 1])
+
+  const layer = { progress, mx, my, ready, reduced }
+  const letters = HERO.name.split('')
+  const nameEnd = 1.2 + letters.length * 0.06
 
   return (
-    <section id="hero" className="relative min-h-screen overflow-hidden pt-16" aria-label="Introdução">
-      <HeroBackground />
+    <section
+      id="hero"
+      ref={ref}
+      className={`relative ${reduced ? 'h-[100svh]' : 'h-[200svh]'}`}
+      aria-labelledby="hero-title"
+    >
+      <h1 id="hero-title" className="sr-only">
+        {HERO.title}
+      </h1>
 
-      <div className="section-container relative flex min-h-[calc(100vh-4rem)] flex-col justify-center py-16 lg:py-20">
-        <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col gap-8 lg:gap-10">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <motion.div variants={item} className="space-y-5">
-              <header>
-                <h1 className="font-display text-[clamp(2.25rem,5.5vw,3.75rem)] font-bold leading-[1.05] tracking-tight text-mist">
-                  Vandro{' '}
-                  <span className="bg-gradient-to-r from-flow to-signal bg-clip-text text-transparent">
-                    Correia
-                  </span>
-                </h1>
-                <p className="mt-2 font-display text-base font-medium text-mist-muted sm:text-lg">
-                  Desenvolvedor de Software
-                  <span aria-hidden="true" className="mx-2 text-flow/40">·</span>
-                  UX/UI Designer
-                </p>
-              </header>
+      <div className="sticky top-0 h-[100svh] overflow-hidden bg-deep">
+        {/* 1. Céu */}
+        <Layer {...layer} {...LAYERS.sky} enter={{ delay: 0, y: 0, duration: 1.6 }} className="-bottom-[20%]">
+          <div className="absolute inset-0" style={SKY} />
+          <div className="absolute inset-0 opacity-70" style={STARS} />
+        </Layer>
 
-              <AvailabilityBanner />
+        {/* 2. Etiquetas técnicas ao longe */}
+        <Layer {...layer} {...LAYERS.far} enter={{ delay: 0.25, y: 50 }}>
+          <DriftField set={PANELS.far} duration={LAYERS.far.duration} blur={1} />
+        </Layer>
 
-              <p className="max-w-lg text-base leading-relaxed text-mist-muted sm:text-lg">
-                Colaborador na Z-Systems (Beira), construo APIs REST, aplicações web,
-                interfaces e conteúdos visuais para negócios reais.
-              </p>
+        {/* 3. Horizonte: grelha em perspectiva a avançar e painéis ao fundo */}
+        <Layer {...layer} {...LAYERS.horizon} enter={{ delay: 0.4, y: 70 }}>
+          <div className="absolute -inset-x-1/2 top-[60%] h-[95svh] origin-top [transform:perspective(700px)_rotateX(68deg)]">
+            <div className="tech-grid absolute inset-0" />
+          </div>
+          <div className="absolute inset-x-0 top-[60%] h-px bg-gradient-to-r from-transparent via-flow/70 to-transparent" />
+          <div className="absolute inset-x-[15%] top-[calc(60%-3rem)] h-24 rounded-[50%] bg-flow/10 blur-3xl" />
+          <DriftField set={PANELS.horizon} duration={LAYERS.horizon.duration} blur={0.8} />
+        </Layer>
 
-              <div className="flex flex-wrap gap-3">
-                <a href="#projetos" className="btn-primary">
-                  Ver projetos
-                  <ArrowDown size={16} />
-                </a>
-                <a href="#contacto" className="btn-secondary">
-                  <Mail size={16} />
-                  Contactar
-                </a>
-              </div>
-
-              <div className="flex flex-wrap gap-6 border-t border-deep-border pt-8">
-                {[
-                  { value: '5+', label: 'Projetos de software' },
-                  { value: 'Z-Systems', label: 'UX/UI · Beira' },
-                  { value: 'UCM – FEG', label: 'Formação' },
-                ].map((stat) => (
-                  <div key={stat.label}>
-                    <p className="font-display text-lg font-semibold text-mist">{stat.value}</p>
-                    <p className="text-xs text-mist-faint">{stat.label}</p>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-
+        {/* 4. O grafo a flutuar */}
+        <Layer {...layer} {...LAYERS.graph} enter={{ delay: 0.6, y: 110, duration: 1.6 }}>
+          <div className="absolute left-1/2 top-[34%] w-[86vw] -translate-x-1/2 -translate-y-1/2 md:top-[31%] md:w-[min(34vw,50svh)]">
+            <div className="absolute inset-x-[8%] bottom-[4%] h-[34%] rounded-full bg-[#4B2F8F]/45 blur-3xl" />
             <motion.div
-              initial={reduced ? {} : { opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
-              className="mx-auto w-full max-w-md lg:max-w-none"
+              animate={reduced ? undefined : { y: ['-0.8%', '0.8%'], rotate: [-0.3, 0.3] }}
+              transition={{ duration: 7.5, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
             >
               <ConnectionGraph />
             </motion.div>
           </div>
+        </Layer>
+
+        {/* 5. Painéis de código à frente, com uma faixa escura no pé */}
+        <Layer {...layer} {...LAYERS.front} enter={{ delay: 0.85, y: 120 }}>
+          <DriftField set={PANELS.front} duration={LAYERS.front.duration} />
+          <div
+            className="absolute -inset-x-[10%] top-[82%] h-[160svh]"
+            style={{ background: `linear-gradient(to bottom, rgba(13,9,24,0) 0%, rgba(13,9,24,0.9) 22%, rgb(13,9,24) 45%)` }}
+          />
+        </Layer>
+
+        {/* 6. Sombra atrás do texto (parada, do tamanho do palco) */}
+        <div className="pointer-events-none absolute inset-0" style={SHADE} aria-hidden="true" />
+
+        {/* 7. O muro: painéis de código enormes que sobem de baixo e fecham o ecrã */}
+        {!reduced && (
+          <Layer {...layer} depth={1.2} exit={1.7}>
+            <div className="absolute inset-x-0 top-full h-[170svh]">
+              {WALL.map((c, i) => (
+                <CodePanel
+                  key={i}
+                  id={c.snippet}
+                  width={c.w}
+                  className="absolute"
+                  style={{ left: `${c.left}vw`, top: `${c.top}%`, filter: 'blur(8px) brightness(0.7)' }}
+                />
+              ))}
+              <div className="absolute inset-x-0 bottom-0 top-[45%] bg-gradient-to-b from-transparent to-deep" />
+            </div>
+          </Layer>
+        )}
+
+        {/* 8. HUD */}
+        <motion.div
+          className="pointer-events-none absolute inset-x-0 top-[4.75rem] z-30 md:top-24"
+          style={reduced ? undefined : { opacity: hudOpacity }}
+        >
+          <motion.div
+            className="section-container flex justify-between gap-4 font-mono text-[11px] leading-snug text-mist/85 [text-shadow:0_1px_8px_rgba(5,3,12,0.8)] md:text-[13px]"
+            initial={reduced ? false : { opacity: 0 }}
+            animate={ready || reduced ? { opacity: 1 } : undefined}
+            transition={{ duration: 0.8, delay: 1.9 }}
+          >
+            <HudReadout
+              hero={HERO}
+              projects={PROJECTS.length}
+              technologies={TECH_COUNT}
+              start={ready}
+              reduced={reduced}
+              delay={2}
+            />
+          </motion.div>
         </motion.div>
+
+        {/* 9. Nome, parágrafo e botão */}
+        <motion.div
+          className="absolute inset-x-0 bottom-0 z-30"
+          style={reduced ? undefined : { opacity: uiOpacity, y: uiY }}
+        >
+          <div className="section-container pb-[7svh] md:pb-[9svh]">
+            <motion.p
+              className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-mist-muted md:text-xs"
+              initial={reduced ? false : { opacity: 0 }}
+              animate={ready || reduced ? { opacity: 1 } : undefined}
+              transition={{ duration: 0.8, delay: 1.1 }}
+            >
+              {HERO.kicker}
+            </motion.p>
+
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+              <p
+                className="whitespace-nowrap font-display text-[22vw] font-bold leading-[0.82] tracking-[-0.055em] text-mist md:text-[min(19vw,24svh)] lg:text-[min(13vw,25svh)]"
+                aria-hidden="true"
+              >
+                {letters.map((ch, i) => (
+                  <span key={i} className="inline-block overflow-hidden pb-[0.04em] align-bottom">
+                    <motion.span
+                      className="inline-block"
+                      initial={reduced ? false : { y: '110%' }}
+                      animate={ready || reduced ? { y: 0 } : undefined}
+                      transition={{ duration: 0.9, delay: 1.2 + i * 0.06, ease: EASE }}
+                    >
+                      {ch}
+                    </motion.span>
+                  </span>
+                ))}
+                <span className="text-flow">
+                  <SunMark ready={ready} reduced={reduced} delay={nameEnd} />
+                </span>
+              </p>
+
+              <div className="lg:w-[21rem] lg:shrink-0 lg:pb-[2vw]">
+                <p className="text-[15px] leading-relaxed text-mist/90 lg:text-[15px] [text-shadow:0_1px_12px_rgba(5,3,12,0.7)] md:text-base">
+                  {HERO.lines.map((line, i) => (
+                    <MaskLine key={line} delay={nameEnd + 0.15 + i * 0.1} ready={ready} reduced={reduced} className="sm:whitespace-nowrap">
+                      {line}
+                    </MaskLine>
+                  ))}
+                </p>
+                <motion.div
+                  className="mt-5"
+                  initial={reduced ? false : { opacity: 0, y: 12 }}
+                  animate={ready || reduced ? { opacity: 1, y: 0 } : undefined}
+                  transition={{ duration: 0.7, delay: nameEnd + 0.6, ease: EASE }}
+                >
+                  <a
+                    href={HERO.cta.href}
+                    className="group inline-flex h-[50px] items-center gap-3 whitespace-nowrap rounded-full bg-flow-dim pl-6 pr-[6px] text-sm font-medium text-white shadow-[0_8px_30px_rgba(108,76,245,0.35)] transition-colors md:h-[52px] [@media(hover:hover)]:hover:bg-flow-deep"
+                  >
+                    {HERO.cta.label}
+                    <span className="flex h-[38px] w-[38px] items-center justify-center rounded-full bg-white text-flow-deep">
+                      <ArrowRight
+                        size={16}
+                        className="transition-transform duration-300 [@media(hover:hover)]:group-hover:-rotate-45"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </a>
+                </motion.div>
+              </div>
+            </div>
+          </div>
+
+          <motion.p
+            className="absolute inset-x-0 bottom-3 hidden text-center font-mono text-xs text-mist-muted md:block"
+            initial={reduced ? false : { opacity: 0 }}
+            animate={ready || reduced ? { opacity: 1 } : undefined}
+            transition={{ duration: 0.8, delay: nameEnd + 1 }}
+            aria-hidden="true"
+          >
+            {HERO.hint}
+          </motion.p>
+        </motion.div>
+
+        {/* Véu: a câmara atravessa o código e o ecrã fecha na cor do site */}
+        {!reduced && (
+          <motion.div className="pointer-events-none absolute inset-0 z-30 bg-deep" style={{ opacity: veil }} aria-hidden="true" />
+        )}
+
+        <FilmGrain />
       </div>
     </section>
   )

@@ -1,8 +1,9 @@
 export const NAV_LINKS = [
   { href: '#sobre', label: 'Sobre' },
+  { href: '#servicos', label: 'Serviços' },
+  { href: '#projetos', label: 'Projetos' },
   { href: '#experiencia', label: 'Experiência' },
   { href: '#stack', label: 'Stack' },
-  { href: '#projetos', label: 'Projetos' },
   { href: '#percurso', label: 'Percurso' },
   { href: '#contacto', label: 'Contacto' },
 ]
@@ -253,11 +254,87 @@ export const CERTIFICATION_GOALS = [
   { provider: 'Microsoft', focus: 'Azure Fundamentals' },
 ]
 
-export const EXPERIENCE_SUMMARY =
-  'Experiência em projectos académicos e profissionais: desenvolvimento de APIs REST, modelação de bases de dados, design UX/UI na Z-Systems, produção audiovisual e documentação técnica.'
+// Abertura (Hero). As linhas do parágrafo são fixas: cada uma entra por máscara.
+export const HERO = {
+  name: 'Vandro',
+  title: 'Vandro Correia, Desenvolvedor de Software e UX/UI Designer',
+  kicker: 'Vandro Correia · Desenvolvedor de Software · UX/UI Designer',
+  lines: [
+    'Colaborador na Z-Systems (Beira), construo',
+    'APIs REST, aplicações web, interfaces e',
+    'conteúdos visuais para negócios reais.',
+  ],
+  cta: { label: 'Ver projetos', href: '#projetos' },
+  place: 'Moçambique',
+  timeZone: 'Africa/Maputo',
+  status: 'Disponível para emprego & estágio',
+  hint: '[ role para entrar ]',
+}
 
 export const ABOUT_PARAGRAPHS = [
   'Estudante finalista da Licenciatura em Tecnologias de Informação na Universidade Católica de Moçambique (UCM – FEG). Trabalho com desenvolvimento de software, web, bases de dados, cibersegurança e análise de dados, sempre orientado a problemas concretos.',
   'Construo sistemas que ligam departamentos, processos e dados. Em paralelo, actuo como UX/UI Designer na Z-Systems (Beira) e produzo conteúdos visuais e audiovisuais, da interface ao vídeo promocional.',
   'Objectivo imediato: iniciar carreira como Desenvolvedor de Software, contribuindo para projectos inovadores enquanto evoluo tecnicamente em equipas de produção.',
 ]
+
+/*
+ * Foto e CV: colocar os ficheiros em /public e indicar o caminho aqui.
+ * Enquanto forem null, o site mostra o monograma no lugar da foto e esconde
+ * o botão de descarregar o CV.
+ */
+export const PROFILE = {
+  photo: null, // ex.: '/vandro.webp'
+  photoAlt: 'Fotografia de Vandro Correia',
+  cv: null, // ex.: '/cv-vandro-correia.pdf'
+  signature: 'Vandro Correia',
+}
+
+export const ABOUT = {
+  label: 'Sobre mim',
+  title: 'Construo soluções que resolvem problemas reais.',
+}
+
+const START_YEAR = 2023
+const TECH_COUNT = Object.values(DEV_STACK).flat().length
+
+export const STATS = [
+  { id: 'projetos', value: PROJECTS.length, suffix: '', label: 'Projetos realizados' },
+  { id: 'tecnologias', value: TECH_COUNT, suffix: '', label: 'Tecnologias de software' },
+  { id: 'anos', value: new Date().getFullYear() - START_YEAR, suffix: '+', label: 'Anos de formação em TI' },
+  { id: 'areas', value: 2, suffix: '', label: 'Áreas: software & design' },
+]
+
+export const SERVICES_INTRO = {
+  label: 'Serviços',
+  title: 'O que posso fazer por ti',
+  description: 'Da interface ao servidor, e da marca ao vídeo: entregas completas para negócios reais.',
+}
+
+export const SERVICES = [
+  {
+    id: 'uxui',
+    title: 'Design UX/UI',
+    text: 'Interfaces claras e centradas no utilizador, do wireframe ao protótipo final.',
+  },
+  {
+    id: 'web',
+    title: 'Desenvolvimento web',
+    text: 'Aplicações web rápidas, responsivas e funcionais com React e Spring Boot.',
+  },
+  {
+    id: 'api',
+    title: 'APIs & bases de dados',
+    text: 'APIs REST seguras, modelação de dados e integração entre sistemas.',
+  },
+  {
+    id: 'media',
+    title: 'Design & audiovisual',
+    text: 'Identidades visuais, posts, vídeos promocionais e Reels para marcas.',
+  },
+]
+
+export const CONTACT_CTA = {
+  label: 'Vamos trabalhar juntos',
+  title: 'Tens um projeto em mente?',
+  text: 'Estou à procura de emprego ou estágio como Desenvolvedor de Software e aberto a novos projetos em Moçambique, na África Austral e em remoto.',
+}

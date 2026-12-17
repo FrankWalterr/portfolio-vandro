@@ -33,8 +33,8 @@ export default function ConnectionGraph() {
       >
         <defs>
           <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#2DD4BF" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#2DD4BF" stopOpacity="0" />
+            <stop offset="0%" stopColor="#8F72FF" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#8F72FF" stopOpacity="0" />
           </radialGradient>
           <filter id="glow">
             <feGaussianBlur stdDeviation="1.5" result="blur" />
@@ -61,13 +61,13 @@ export default function ConnectionGraph() {
                 y1={a.y}
                 x2={b.x}
                 y2={b.y}
-                stroke="#243B55"
+                stroke="#2A2140"
                 strokeWidth="0.5"
               />
               {!reduced && (
                 <motion.circle
                   r="0.8"
-                  fill="#2DD4BF"
+                  fill="#8F72FF"
                   filter="url(#glow)"
                   initial={{ opacity: 0 }}
                   animate={{
@@ -96,8 +96,8 @@ export default function ConnectionGraph() {
               cx={node.x}
               cy={node.y}
               r={node.primary ? 4 : 3}
-              fill={node.primary ? '#2DD4BF' : '#132033'}
-              stroke={node.primary ? '#2DD4BF' : '#F59E0B'}
+              fill={node.primary ? '#8F72FF' : '#110C1E'}
+              stroke={node.primary ? '#8F72FF' : '#E879F9'}
               strokeWidth="0.8"
               initial={reduced ? {} : { scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -107,7 +107,7 @@ export default function ConnectionGraph() {
               x={node.x}
               y={node.y + (node.y > 50 ? 8 : -6)}
               textAnchor="middle"
-              fill="#94A3B8"
+              fill="#A6A0BD"
               fontSize="3.2"
               fontFamily="Sora, sans-serif"
               fontWeight="500"

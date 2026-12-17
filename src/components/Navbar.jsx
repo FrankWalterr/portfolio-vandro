@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { createPortal } from 'react-dom'
-import { Menu, X } from 'lucide-react'
+import { ArrowRight, Menu, X } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { NAV_LINKS } from '../data/content'
 import { useActiveSection } from '../hooks/useActiveSection'
@@ -70,7 +70,7 @@ export default function Navbar() {
       >
         <a
           href="#"
-          className="group flex items-center gap-2 font-display text-lg font-bold text-mist"
+          className="font-display text-xl font-bold tracking-wide text-mist"
           onClick={(e) => {
             e.preventDefault()
             setMobileOpen(false)
@@ -78,12 +78,7 @@ export default function Navbar() {
             window.history.pushState(null, '', '#')
           }}
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-flow/10 text-sm text-flow transition-shadow group-hover:shadow-glow-sm">
-            VC
-          </span>
-          <span className="hidden sm:inline">
-            Vandro<span className="text-flow">.</span>
-          </span>
+          VANDRO<span className="text-flow">.</span>
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">
@@ -96,8 +91,9 @@ export default function Navbar() {
                   href={href}
                   onClick={(e) => handleNavClick(e, href)}
                   className={`nav-link rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                    isActive ? 'text-flow' : 'text-mist-muted hover:text-mist'
+                    isActive ? 'nav-link-active text-mist' : 'text-mist-muted hover:text-mist'
                   }`}
+                  aria-current={isActive ? 'true' : undefined}
                 >
                   {label}
                 </a>
@@ -108,9 +104,10 @@ export default function Navbar() {
             <a
               href="#contacto"
               onClick={(e) => handleNavClick(e, '#contacto')}
-              className="btn-primary ml-2 !py-2 !text-xs"
+              className="group ml-3 inline-flex items-center gap-2 rounded-lg border border-mist/30 px-4 py-2 text-xs font-semibold text-mist transition-colors hover:border-mist hover:bg-mist hover:text-deep"
             >
-              Contactar
+              Vamos falar
+              <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </a>
           </li>
         </ul>

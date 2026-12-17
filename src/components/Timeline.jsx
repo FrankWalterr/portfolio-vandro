@@ -26,7 +26,7 @@ function TimelineEntry({ item, index, reduced }) {
           whileHover={reduced ? {} : { scale: 1.08 }}
           className={`flex h-[3.75rem] w-[4.5rem] items-center justify-center rounded-2xl border-2 font-display text-xl font-bold backdrop-blur-md ${
             item.current
-              ? 'border-flow bg-flow/10 text-flow shadow-[0_0_28px_rgba(45,212,191,0.4)]'
+              ? 'border-flow bg-flow/10 text-flow shadow-[0_0_28px_rgba(143,114,255,0.4)]'
               : 'border-deep-border bg-deep-card text-mist-faint'
           }`}
         >
@@ -83,7 +83,7 @@ export default function Timeline() {
   const { onMouseMove, onMouseLeave } = useGlowHandlers()
 
   return (
-    <section id="percurso" className="section-padding bg-deep-raised/30" aria-labelledby="timeline-heading">
+    <section id="percurso" className="section-padding border-t border-deep-border/50" aria-labelledby="timeline-heading">
       <div className="section-container">
         <SectionHeading
           id="timeline-heading"
@@ -119,7 +119,7 @@ export default function Timeline() {
           <div
             className="absolute bottom-0 left-1/2 top-0 hidden w-0.5 -translate-x-1/2 md:block"
             style={{
-              background: 'linear-gradient(to bottom, transparent, rgba(45,212,191,0.35) 20%, rgba(45,212,191,0.35) 80%, transparent)',
+              background: 'linear-gradient(to bottom, transparent, rgba(143,114,255,0.35) 20%, rgba(143,114,255,0.35) 80%, transparent)',
             }}
             aria-hidden="true"
           />

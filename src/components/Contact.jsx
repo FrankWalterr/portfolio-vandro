@@ -1,111 +1,118 @@
 import { motion } from 'framer-motion'
-import { Mail, Github, Linkedin, MapPin, Send } from 'lucide-react'
-import SectionHeading from './SectionHeading'
+import { ArrowRight, Download, Github, Linkedin, Mail, MapPin } from 'lucide-react'
 import { fadeUp } from '../utils/motion'
-import { CONTACT } from '../data/content'
+import { CONTACT, CONTACT_CTA, PROFILE } from '../data/content'
 import { useReducedMotion } from '../hooks/useReducedMotion'
-import { useGlowHandlers } from '../hooks/useGlowHandlers'
 
 const LINKS = [
-  {
-    icon: Mail,
-    label: 'Email',
-    value: CONTACT.email,
-    href: `mailto:${CONTACT.email}`,
-  },
-  {
-    icon: Github,
-    label: 'GitHub',
-    value: `@${CONTACT.githubHandle}`,
-    href: CONTACT.github,
-    external: true,
-  },
-  {
-    icon: Linkedin,
-    label: 'LinkedIn',
-    value: 'Vandro Correia',
-    href: CONTACT.linkedin,
-    external: true,
-  },
-  {
-    icon: MapPin,
-    label: 'Localização',
-    value: CONTACT.location,
-    href: null,
-  },
+  { icon: Mail, label: 'Email', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+  { icon: Github, label: 'GitHub', value: `@${CONTACT.githubHandle}`, href: CONTACT.github, external: true },
+  { icon: Linkedin, label: 'LinkedIn', value: 'Vandro Correia', href: CONTACT.linkedin, external: true },
+  { icon: MapPin, label: 'Localização', value: CONTACT.location, href: null },
 ]
 
-function ContactCard({ link, delay, reduced }) {
+function ContactRow({ link, delay, reduced }) {
   const Icon = link.icon
-  const { onMouseMove, onMouseLeave } = useGlowHandlers()
 
-  const content = (
-    <motion.div
-      {...fadeUp(reduced, delay)}
-      whileHover={{ x: 4 }}
-      transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-      onMouseMove={onMouseMove}
-      onMouseLeave={onMouseLeave}
-      className="glow-card flex items-center gap-4 p-4 sm:p-5"
-    >
-      <div className="relative z-[1] flex w-full items-center gap-4">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-flow/10 text-flow transition-shadow duration-300 group-hover:shadow-glow-sm">
-          <Icon size={20} />
-        </div>
-        <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wide text-mist-faint">
-            {link.label}
-          </p>
-          <p className="truncate text-sm font-semibold text-mist">{link.value}</p>
-        </div>
-      </div>
-    </motion.div>
+  const body = (
+    <>
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white">
+        <Icon size={18} aria-hidden="true" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[11px] font-medium uppercase tracking-wider text-mist-muted">
+          {link.label}
+        </span>
+        <span className="block truncate text-sm font-semibold text-mist">{link.value}</span>
+      </span>
+      {link.href && (
+        <ArrowRight
+          size={16}
+          className="shrink-0 text-mist-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-mist"
+          aria-hidden="true"
+        />
+      )}
+    </>
   )
 
-  if (link.href) {
-    return (
-      <a
-        href={link.href}
-        {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        className="group block focus-visible:rounded-xl"
-      >
-        {content}
-      </a>
-    )
-  }
+  const className =
+    'group flex items-center gap-4 rounded-2xl border border-white/10 bg-deep/40 p-4 backdrop-blur-sm transition-colors'
 
-  return content
+  return (
+    <motion.li {...fadeUp(reduced, delay)}>
+      {link.href ? (
+        <a
+          href={link.href}
+          {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          className={`${className} hover:border-white/25 hover:bg-deep/60`}
+        >
+          {body}
+        </a>
+      ) : (
+        <div className={className}>{body}</div>
+      )}
+    </motion.li>
+  )
 }
 
 export default function Contact() {
   const reduced = useReducedMotion()
 
   return (
-    <section id="contacto" className="section-padding bg-deep-raised/30" aria-labelledby="contact-heading">
+    <section id="contacto" className="section-padding" aria-labelledby="contact-heading">
       <div className="section-container">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <SectionHeading
-              id="contact-heading"
-              label="Contacto"
-              title="Vamos conversar"
-              description="À procura de emprego ou estágio como Desenvolvedor de Software. Aberto a oportunidades em Moçambique, África Austral e remoto."
-            />
-          </div>
+        <motion.div
+          {...fadeUp(reduced)}
+          className="relative overflow-hidden rounded-[2rem] border border-flow/25 bg-gradient-to-br from-[#2A1A63] via-[#1B1240] to-deep-raised p-7 sm:p-10 lg:p-14"
+        >
+          {/* Luzes de fundo */}
+          <div
+            className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-flow/30 blur-[100px]"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-signal/15 blur-[100px]"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_at_80%_30%,black,transparent_70%)]"
+            aria-hidden="true"
+          />
 
-          <div className="space-y-4">
-            {LINKS.map((link, i) => (
-              <ContactCard key={link.label} link={link} delay={i * 0.08} reduced={reduced} />
-            ))}
+          <div className="relative grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-flow">
+                {CONTACT_CTA.label}
+              </p>
+              <h2 id="contact-heading" className="font-display text-display-lg font-semibold text-white">
+                {CONTACT_CTA.title}
+              </h2>
+              <p className="mt-4 max-w-md text-base leading-relaxed text-mist-muted">{CONTACT_CTA.text}</p>
 
-            <motion.div {...fadeUp(reduced, 0.4)} className="pt-4">
-              <a href={`mailto:${CONTACT.email}`} className="btn-primary w-full sm:w-auto">
-                <Send size={16} />
-                Enviar email
-              </a>
-            </motion.div>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-deep transition-colors hover:bg-mist"
+                >
+                  Enviar email
+                  <ArrowRight size={16} aria-hidden="true" />
+                </a>
+                {PROFILE.cv && (
+                  <a href={PROFILE.cv} download className="btn-secondary">
+                    Descarregar CV
+                    <Download size={16} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <ul className="space-y-3" role="list">
+              {LINKS.map((link, i) => (
+                <ContactRow key={link.label} link={link} delay={0.1 + i * 0.06} reduced={reduced} />
+              ))}
+            </ul>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   )
