@@ -2,9 +2,9 @@ import { useState, useEffect, useCallback } from 'react'
 import { Menu, X } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { NAV_LINKS } from '../data/content'
-import { useActiveSection } from '../hooks/useReducedMotion'
+import { useActiveSection } from '../hooks/useActiveSection'
 
-const SECTION_IDS = ['sobre', 'experiencia', 'stack', 'projetos', 'percurso', 'contacto']
+const SECTION_IDS = NAV_LINKS.map(({ href }) => href.slice(1))
 const HEADER_OFFSET = 72
 
 export default function Navbar() {

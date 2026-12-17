@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Sparkles } from 'lucide-react'
-import SectionHeading, { fadeUp } from './SectionHeading'
+import SectionHeading from './SectionHeading'
+import { fadeUp } from '../utils/motion'
 import { ABOUT_PARAGRAPHS, EXPERIENCE_SUMMARY } from '../data/content'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useGlowHandlers } from '../hooks/useGlowHandlers'

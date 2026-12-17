@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Clapperboard, Code2, ExternalLink, Github, ImageIcon } from 'lucide-react'
-import SectionHeading, { fadeUp } from './SectionHeading'
+import SectionHeading from './SectionHeading'
+import { fadeUp } from '../utils/motion'
 import { PROJECTS, PROJECT_CATEGORIES } from '../data/content'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useGlowHandlers } from '../hooks/useGlowHandlers'
@@ -199,7 +200,10 @@ export default function Projects() {
     projects: PROJECTS.filter((p) => p.category === cat.id),
   }))
 
-  let runningIndex = 0
+  // Índice global do primeiro card de cada grupo (para escalonar as animações)
+  const startIndexes = grouped.map((_, i) =>
+    grouped.slice(0, i).reduce((sum, g) => sum + g.projects.length, 0),
+  )
 
   return (
     <section id="projetos" className="section-padding" aria-labelledby="projects-heading">
@@ -212,21 +216,17 @@ export default function Projects() {
         />
 
         <div>
-          {grouped.map(({ category, projects }, i) => {
-            const startIndex = runningIndex
-            runningIndex += projects.length
-            return (
-              <ProjectGroup
-                key={category.id}
-                category={category}
-                projects={projects}
-                startDelay={i * 0.12}
-                reduced={reduced}
-                isFirst={i === 0}
-                startIndex={startIndex}
-              />
-            )
-          })}
+          {grouped.map(({ category, projects }, i) => (
+            <ProjectGroup
+              key={category.id}
+              category={category}
+              projects={projects}
+              startDelay={i * 0.12}
+              reduced={reduced}
+              isFirst={i === 0}
+              startIndex={startIndexes[i]}
+            />
+          ))}
         </div>
       </div>
     </section>

@@ -16,6 +16,17 @@ npm install
 npm run dev
 ```
 
+### Qualidade de código
+
+```bash
+npm run lint          # ESLint (regras recomendadas + React Hooks + React Refresh)
+npm run format:check  # verifica a formatação com Prettier
+npm run format        # aplica a formatação
+```
+
+Configuração em `eslint.config.js` e `.prettierrc.json` (sem ponto e vírgula, aspas simples,
+largura 110).
+
 ## Build
 
 ```bash

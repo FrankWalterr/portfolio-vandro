@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { GraduationCap } from 'lucide-react'
-import SectionHeading, { fadeUp } from './SectionHeading'
+import SectionHeading from './SectionHeading'
+import { fadeUp } from '../utils/motion'
 import { TIMELINE, EDUCATION } from '../data/content'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useGlowHandlers } from '../hooks/useGlowHandlers'

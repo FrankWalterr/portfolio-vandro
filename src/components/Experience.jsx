@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { ExternalLink, MapPin, Palette, Clapperboard } from 'lucide-react'
-import SectionHeading, { fadeUp } from './SectionHeading'
+import SectionHeading from './SectionHeading'
+import { fadeUp } from '../utils/motion'
 import { PROFESSIONAL_ROLES } from '../data/content'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useGlowHandlers } from '../hooks/useGlowHandlers'

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Mail, Github, Linkedin, MapPin, Send } from 'lucide-react'
-import SectionHeading, { fadeUp } from './SectionHeading'
+import SectionHeading from './SectionHeading'
+import { fadeUp } from '../utils/motion'
 import { CONTACT } from '../data/content'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useGlowHandlers } from '../hooks/useGlowHandlers'

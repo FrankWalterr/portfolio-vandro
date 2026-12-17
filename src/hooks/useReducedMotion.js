@@ -1,41 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
-export function useReducedMotion() {
-  const [reduced, setReduced] = useState(false)
+const QUERY = '(prefers-reduced-motion: reduce)'
 
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setReduced(mq.matches)
-
-    const handler = (e) => setReduced(e.matches)
-    mq.addEventListener('change', handler)
-    return () => mq.removeEventListener('change', handler)
-  }, [])
-
-  return reduced
+function subscribe(onChange) {
+  const mq = window.matchMedia(QUERY)
+  mq.addEventListener('change', onChange)
+  return () => mq.removeEventListener('change', onChange)
 }
 
-export function useActiveSection(sectionIds) {
-  const [active, setActive] = useState(sectionIds[0])
+const getSnapshot = () => window.matchMedia(QUERY).matches
+const getServerSnapshot = () => false
 
-  useEffect(() => {
-    const observers = sectionIds.map((id) => {
-      const el = document.getElementById(id)
-      if (!el) return null
-
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) setActive(id)
-        },
-        { rootMargin: '-40% 0px -50% 0px', threshold: 0 },
-      )
-
-      observer.observe(el)
-      return observer
-    })
-
-    return () => observers.forEach((o) => o?.disconnect())
-  }, [sectionIds])
-
-  return active
+export function useReducedMotion() {
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }

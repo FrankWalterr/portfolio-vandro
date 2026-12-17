@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Target, ArrowRight } from 'lucide-react'
-import SectionHeading, { fadeUp } from './SectionHeading'
+import SectionHeading from './SectionHeading'
+import { fadeUp } from '../utils/motion'
 import { CERTIFICATION_GOALS } from '../data/content'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 

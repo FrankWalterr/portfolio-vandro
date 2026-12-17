@@ -30,8 +30,6 @@ export default function ConnectionGraph() {
       <svg
         viewBox="0 0 100 100"
         className="h-full w-full"
-        role="img"
-        aria-label="Grafo de sistemas conectados"
       >
         <defs>
           <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
