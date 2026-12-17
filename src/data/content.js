@@ -283,9 +283,9 @@ export const ABOUT_PARAGRAPHS = [
  * o botão de descarregar o CV.
  */
 export const PROFILE = {
-  photo: null, // ex.: '/vandro.webp'
+  photo: '/vandro.jpg',
   photoAlt: 'Fotografia de Vandro Correia',
-  cv: null, // ex.: '/cv-vandro-correia.pdf'
+  cv: '/cv-vandro-correia.pdf',
   signature: 'Vandro Correia',
 }
 
