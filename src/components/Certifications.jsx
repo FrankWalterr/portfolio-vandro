@@ -11,9 +11,10 @@ export default function Certifications() {
     <section id="certificacoes" className="section-padding" aria-labelledby="certs-heading">
       <div className="section-container">
         <SectionHeading
+          id="certs-heading"
           label="Certificações"
           title="Próximo marco"
-          description="Ainda sem certificações formais mas com objectivos definidos para validar competências em cloud, redes e dados."
+          description="Ainda sem certificações formais, mas com objectivos definidos para validar competências em cloud, redes e dados."
         />
 
         <motion.div

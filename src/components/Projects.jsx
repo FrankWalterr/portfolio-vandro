@@ -144,6 +144,7 @@ export default function Projects() {
     <section id="projetos" className="section-padding" aria-labelledby="projects-heading">
       <div className="section-container">
         <SectionHeading
+          id="projects-heading"
           label="Projetos"
           title="O que construí"
           description="Software e produção audiovisual organizados por área, com entregas concretas em cada card."

@@ -85,6 +85,7 @@ export default function Contact() {
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <SectionHeading
+              id="contact-heading"
               label="Contacto"
               title="Vamos conversar"
               description="À procura de emprego ou estágio como Desenvolvedor de Software. Aberto a oportunidades em Moçambique, África Austral e remoto."

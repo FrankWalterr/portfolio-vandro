@@ -89,6 +89,7 @@ export default function Stack() {
     <section id="stack" className="section-padding bg-deep-raised/30" aria-labelledby="stack-heading">
       <div className="section-container">
         <SectionHeading
+          id="stack-heading"
           label="Stack técnico"
           title="Ferramentas por domínio"
           description="Competências de desenvolvimento e de design/audiovisual agrupadas por área de actuação."

@@ -84,6 +84,7 @@ export default function Timeline() {
     <section id="percurso" className="section-padding bg-deep-raised/30" aria-labelledby="timeline-heading">
       <div className="section-container">
         <SectionHeading
+          id="timeline-heading"
           label="Percurso"
           title="Experiência & formação"
           description="Evolução técnica desde 2023, cada ano com entregas concretas e novas competências."

@@ -14,7 +14,7 @@ export default function About() {
       <div className="section-container">
         <div className="grid gap-12 lg:grid-cols-5 lg:gap-16">
           <div className="lg:col-span-2">
-            <SectionHeading label="Sobre mim" title="De ideias a sistemas funcionais" />
+            <SectionHeading id="about-heading" label="Sobre mim" title="De ideias a sistemas funcionais" />
           </div>
 
           <div className="space-y-6 lg:col-span-3">

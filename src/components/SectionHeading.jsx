@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
-export default function SectionHeading({ label, title, description, align = 'left' }) {
+export default function SectionHeading({ id, label, title, description, align = 'left' }) {
   const reduced = useReducedMotion()
   const alignClass = align === 'center' ? 'text-center mx-auto' : ''
 
@@ -18,7 +18,7 @@ export default function SectionHeading({ label, title, description, align = 'lef
           {label}
         </p>
       )}
-      <h2 className="font-display text-display-lg font-bold text-mist">{title}</h2>
+      <h2 id={id} className="font-display text-display-lg font-bold text-mist">{title}</h2>
       {description && (
         <p className="mt-4 text-base leading-relaxed text-mist-muted">{description}</p>
       )}

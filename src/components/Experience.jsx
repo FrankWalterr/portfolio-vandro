@@ -17,7 +17,7 @@ function RoleCard({ role, index, reduced }) {
       transition={{ type: 'spring', stiffness: 400, damping: 25 }}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
-      className={`glow-card overflow-hidden ${isZSystems ? 'border-signal/20' : ''}`}
+      className={`glow-card group overflow-hidden ${isZSystems ? 'border-signal/20' : ''}`}
     >
       <div className="relative z-[1] p-5 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -114,7 +114,8 @@ export default function Experience() {
         <SectionHeading
           label="Experiência"
           title="Onde actuo"
-          description="Colabodo pixel ação profissional em tecnologia e produção criativa do pixel da interface ao vídeo promocional.da interface ao vídeo promocional."
+          id="experience-heading"
+          description="Colaboração profissional em tecnologia e produção criativa: do pixel da interface ao vídeo promocional."
         />
 
         <div className="grid gap-6 lg:grid-cols-2">
