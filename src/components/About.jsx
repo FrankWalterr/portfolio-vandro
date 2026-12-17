@@ -90,7 +90,18 @@ export default function About() {
   const reduced = useReducedMotion()
 
   return (
-    <section id="sobre" className="section-padding" aria-labelledby="about-heading">
+    <section
+      id="sobre"
+      // Sobe por cima da abertura enquanto ela ainda está fixa: sem ecrã vazio pelo meio
+      className={`section-padding relative z-10 bg-deep ${reduced ? '' : '-mt-[60svh] !pt-12 md:!pt-16'}`}
+      aria-labelledby="about-heading"
+    >
+      {!reduced && (
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-full h-[25svh] bg-gradient-to-t from-deep to-transparent"
+          aria-hidden="true"
+        />
+      )}
       <div className="section-container">
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">

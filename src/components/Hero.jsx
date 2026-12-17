@@ -76,7 +76,7 @@ export default function Hero() {
   const uiOpacity = useTransform(progress, [0, 0.3], [1, 0])
   const uiY = useTransform(progress, (p) => -Math.min(p / 0.3, 1) * 120)
   const hudOpacity = useTransform(progress, [0, 0.22], [1, 0])
-  const veil = useTransform(progress, [0.55, 0.9], [0, 1])
+  const veil = useTransform(progress, [0.45, 0.9], [0, 0.7])
 
   const layer = { progress, mx, my, ready, reduced }
   const letters = HERO.name.split('')
