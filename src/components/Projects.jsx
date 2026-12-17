@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Clapperboard, Code2, ImageIcon } from 'lucide-react'
+import { Clapperboard, Code2, ExternalLink, Github, ImageIcon } from 'lucide-react'
 import SectionHeading, { fadeUp } from './SectionHeading'
 import { PROJECTS, PROJECT_CATEGORIES } from '../data/content'
 import { useReducedMotion } from '../hooks/useReducedMotion'
@@ -42,6 +43,64 @@ function ProjectImagePlaceholder({ domain, categoryId }) {
   )
 }
 
+function ProjectMedia({ project }) {
+  const [failed, setFailed] = useState(false)
+
+  if (!project.image || failed) {
+    return <ProjectImagePlaceholder domain={project.domain} categoryId={project.category} />
+  }
+
+  return (
+    <div className="relative aspect-[4/3] overflow-hidden bg-deep-raised">
+      <img
+        src={project.image}
+        alt={project.imageAlt || `Captura de ecrã de ${project.name}`}
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailed(true)}
+        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep-card/60 to-transparent" aria-hidden="true" />
+    </div>
+  )
+}
+
+function ProjectLinks({ project }) {
+  if (!project.repo && !project.demo) return null
+
+  const linkClass =
+    'inline-flex items-center gap-1.5 rounded-md text-xs font-semibold text-mist-muted transition-colors hover:text-flow sm:text-sm'
+
+  return (
+    <div className="mt-4 flex flex-wrap gap-4 border-t border-deep-border/60 pt-4">
+      {project.repo && (
+        <a
+          href={project.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClass}
+          aria-label={`Código de ${project.name} no GitHub (abre numa nova janela)`}
+        >
+          <Github size={14} aria-hidden="true" />
+          Código
+        </a>
+      )}
+      {project.demo && (
+        <a
+          href={project.demo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClass}
+          aria-label={`${project.category === 'software' ? 'Demo' : 'Trabalho'} de ${project.name} (abre numa nova janela)`}
+        >
+          <ExternalLink size={14} aria-hidden="true" />
+          {project.category === 'software' ? 'Demo' : 'Ver trabalho'}
+        </a>
+      )}
+    </div>
+  )
+}
+
 function ProjectCard({ project, index, reduced }) {
   const { onMouseMove, onMouseLeave } = useGlowHandlers()
   const accent = ACCENT[project.category]
@@ -60,7 +119,7 @@ function ProjectCard({ project, index, reduced }) {
     >
       <div className={`h-0.5 w-0 transition-all duration-500 group-hover:w-full ${accent.bar}`} />
 
-      <ProjectImagePlaceholder domain={project.domain} categoryId={project.category} />
+      <ProjectMedia project={project} />
 
       <div className="relative z-[1] flex flex-1 flex-col p-4 sm:p-5">
         <span className={`mb-2 inline-flex w-fit items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${accent.badge}`}>
@@ -91,6 +150,8 @@ function ProjectCard({ project, index, reduced }) {
             </motion.li>
           ))}
         </ul>
+
+        <ProjectLinks project={project} />
       </div>
     </motion.article>
   )

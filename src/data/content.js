@@ -114,6 +114,14 @@ export const PROJECT_CATEGORIES = [
   },
 ]
 
+/*
+ * Campos opcionais de cada projecto (omitir quando não existirem):
+ *   image    → caminho a partir de /public, ex.: '/projects/hotelrez.webp'
+ *              (sem imagem, o card mostra o placeholder com o domínio)
+ *   imageAlt → descrição da imagem; por omissão usa "Captura de ecrã de <name>"
+ *   repo     → URL do repositório GitHub (botão "Código")
+ *   demo     → URL de demo, vídeo ou publicação (botão "Demo" / "Ver trabalho")
+ */
 export const PROJECTS = [
   {
     id: 'gestao-academica',
